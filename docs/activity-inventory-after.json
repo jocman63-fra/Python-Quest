@@ -1,0 +1,3535 @@
+[
+  {
+    "id": "pix-hello",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 1,
+    "type": "code",
+    "title": "Premier signal",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Réveille PIX !\nprint(\"???\")",
+    "example": "print(\"Bienvenue !\")",
+    "validation": {
+      "kind": "code",
+      "mode": "stdout",
+      "checks": "assert True",
+      "stdout": {
+        "expected": "Bonjour PIX",
+        "match": "exact"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "print(\"Bonjour PIX\")",
+    "acceptedVariants": [
+      "print('Bonjour PIX')"
+    ]
+  },
+  {
+    "id": "pix-status",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 2,
+    "type": "code",
+    "title": "État du système",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Crée pix_etat\n\n# Affiche pix_etat\n",
+    "example": "voyant = \"vert\"\nprint(voyant)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert pix_etat == \"actif\"",
+      "stdout": {
+        "expected": "actif",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "pix_etat = \"actif\"\nprint(pix_etat)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "pix-print-quiz",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 3,
+    "type": "quiz",
+    "title": "Vérification rapide",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Quelle instruction affiche « Salut » ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PRINT(\"Salut\")"
+        },
+        {
+          "id": "b",
+          "text": "print(\"Salut\")"
+        },
+        {
+          "id": "c",
+          "text": "show(\"Salut\")"
+        }
+      ],
+      "acceptedAnswers": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "pix-label",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 4,
+    "type": "code",
+    "title": "Étiquette de PIX",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "prefixe = \"Salut\"\nnom = \"PIX\"\n# Assemble les deux textes dans message\n\n# Affiche le message\n",
+    "example": "debut = \"Zone\"\nfin = \" verte\"\nprint(debut + fin)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert message == \"Salut PIX\"",
+      "stdout": {
+        "expected": "Salut PIX",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "prefixe = \"Salut\"\nnom = \"PIX\"\nmessage = prefixe + \" \" + nom\nprint(message)",
+    "acceptedVariants": [
+      "prefixe = \"Salut\"\nnom = \"PIX\"\nmessage = f\"{prefixe} {nom}\"\nprint(message)"
+    ]
+  },
+  {
+    "id": "pix-predict",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 5,
+    "type": "quiz",
+    "title": "Prédiction d’écran",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "etat = \"veille\" puis print(etat) affiche…",
+      "options": [
+        {
+          "id": "a",
+          "text": "etat"
+        },
+        {
+          "id": "b",
+          "text": "veille"
+        },
+        {
+          "id": "c",
+          "text": "\"veille\""
+        }
+      ],
+      "acceptedAnswers": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "pix-debug-case",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 6,
+    "type": "debug",
+    "title": "Répare le signal",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "Print(\"PIX prêt\")",
+    "example": "print(\"zone sûre\")",
+    "validation": {
+      "kind": "code",
+      "mode": "stdout",
+      "checks": "assert True",
+      "stdout": {
+        "expected": "PIX prêt",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "print(\"PIX prêt\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "pix-battery",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 7,
+    "type": "code",
+    "title": "Charge de secours",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "niveau_initial = 65\nrecharge = 35\n# Calcule niveau_final\n\n# Affiche niveau_final\n",
+    "example": "points = 12 + 8\nprint(points)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert niveau_final == 100",
+      "stdout": {
+        "expected": "100",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "niveau_initial = 65\nrecharge = 35\nniveau_final = niveau_initial + recharge\nprint(niveau_final)",
+    "acceptedVariants": [
+      "niveau_initial = 65\nrecharge = 35\nniveau_final = sum([niveau_initial, recharge])\nprint(niveau_final)"
+    ]
+  },
+  {
+    "id": "pix-console",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 8,
+    "type": "code",
+    "title": "Console autonome",
+    "skill": "python-foundations",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "# Écris le message de PIX ici\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert alerte == \"PIX est en ligne !\"",
+      "stdout": {
+        "expected": "PIX est en ligne !",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "alerte = \"PIX est en ligne !\"\nprint(alerte)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "pix-boss",
+    "campaign": "python",
+    "worldId": "pix-awakening",
+    "world": "Le réveil de PIX",
+    "chapter": 1,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Réveil complet",
+    "skill": "python-foundations",
+    "secondarySkills": [
+      "python-conditions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert niveau_final == 100\nassert etat == \"prêt\"",
+      "stdout": {
+        "expected": "PIX prêt au départ",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "charge = 70 + 30\netat = \"prêt\"\nniveau_final = charge\nprint(\"PIX prêt au départ\")",
+    "acceptedVariants": [
+      "niveau_final = 100\netat = \"prêt\"\nprint(\"PIX prêt au départ\")",
+      "recharge = 40\nniveau_initial = 60\nniveau_final = niveau_initial + recharge\netat = \"prêt\"\nprint(\"PIX prêt au départ\")"
+    ]
+  },
+  {
+    "id": "gate-if",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 1,
+    "type": "code",
+    "title": "Badge d’accès",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "badge_valide = True\n# Si le badge est valide, affiche SAS OUVERT\n",
+    "example": "if temperature < 0:\n    print(\"gel\")",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert badge_valide is True",
+      "stdout": {
+        "expected": "SAS OUVERT",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "badge_valide = True\nif badge_valide:\n    print(\"SAS OUVERT\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "gate-single",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 2,
+    "type": "code",
+    "title": "Chemin de secours",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "badge_valide = False\n# Ajoute le chemin if / else\n",
+    "example": "if vent:\n    print(\"abri\")\nelse:\n    print(\"continuer\")",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert badge_valide is False",
+      "stdout": {
+        "expected": "Vérifie ton badge",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "badge_valide = False\nif badge_valide:\n    print(\"SAS OUVERT\")\nelse:\n    print(\"Vérifie ton badge\")",
+    "acceptedVariants": [
+      "badge_valide = False\nif not badge_valide:\n    print(\"Vérifie ton badge\")\nelse:\n    print(\"SAS OUVERT\")"
+    ]
+  },
+  {
+    "id": "gate-else",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 3,
+    "type": "code",
+    "title": "Mode de secours",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "badge_valide = False\n# Ajoute le chemin if / else\n",
+    "example": "if batterie_ok:\n    print(\"continuer\")\nelse:\n    print(\"attendre\")",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert badge_valide is False",
+      "stdout": {
+        "expected": "ACCÈS REFUSÉ",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "badge_valide = False\nif badge_valide:\n    print(\"SAS OUVERT\")\nelse:\n    print(\"ACCÈS REFUSÉ\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "gate-elif",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 4,
+    "type": "code",
+    "title": "Trois niveaux d’alerte",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "voyant = \"orange\"\n# Traite vert, orange et rouge avec if / elif / else\n",
+    "example": "if pluie:\n    meteo = \"pluie\"\nelif vent:\n    meteo = \"vent\"\nelse:\n    meteo = \"calme\"",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert decision == \"patienter\""
+    },
+    "hasReference": true,
+    "referenceSolution": "voyant = \"orange\"\nif voyant == \"vert\":\n    decision = \"ouvrir\"\nelif voyant == \"orange\":\n    decision = \"patienter\"\nelse:\n    decision = \"arrêter\"",
+    "acceptedVariants": [
+      "voyant = \"orange\"\nif voyant != \"vert\":\n    decision = \"patienter\"\nelse:\n    decision = \"ouvrir\""
+    ]
+  },
+  {
+    "id": "gate-multi",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 5,
+    "type": "quiz",
+    "title": "Contrôle des opérateurs",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "multiple",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a",
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "multiple",
+      "prompt": "Choisis les deux affirmations vraies.",
+      "options": [
+        {
+          "id": "a",
+          "text": "and signifie que les deux tests doivent être vrais"
+        },
+        {
+          "id": "b",
+          "text": "or signifie qu’au moins un test doit être vrai"
+        },
+        {
+          "id": "c",
+          "text": "and inverse une condition"
+        },
+        {
+          "id": "d",
+          "text": "or transforme un texte en nombre"
+        }
+      ],
+      "acceptedAnswers": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "gate-debug-colon",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 6,
+    "type": "debug",
+    "title": "Répare le verrou",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "code_valide = True\nif code_valide\n    print(\"AUTORISÉ\")",
+    "example": "if niveau >= 1:\n    print(\"ok\")",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert code_valide is True",
+      "stdout": {
+        "expected": "AUTORISÉ",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "code_valide = True\nif code_valide:\n    print(\"AUTORISÉ\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "gate-combined",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 7,
+    "type": "code",
+    "title": "Deux autorisations",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "badge_valide = True\nenergie_ok = True\n# Combine les deux conditions avec and\n",
+    "validation": {
+      "kind": "code",
+      "mode": "behavior",
+      "checks": "assert badge_valide and energie_ok",
+      "stdout": {
+        "expected": "GO",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "badge_valide = True\nenergie_ok = True\nif badge_valide and energie_ok:\n    print(\"GO\")",
+    "acceptedVariants": [
+      "badge_valide = True\nenergie_ok = True\nif energie_ok and badge_valide:\n    print(\"GO\")"
+    ]
+  },
+  {
+    "id": "gate-predict",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 8,
+    "type": "quiz",
+    "title": "Prédiction du sas",
+    "skill": "python-conditions",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "niveau = 2; if niveau > 3 affiche « haut », sinon « bas ». Quel mot sort ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "haut"
+        },
+        {
+          "id": "b",
+          "text": "bas"
+        },
+        {
+          "id": "c",
+          "text": "rien"
+        }
+      ],
+      "acceptedAnswers": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "gate-boss",
+    "campaign": "python",
+    "worldId": "security-gate",
+    "world": "La porte des conditions",
+    "chapter": 2,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Sas de sortie",
+    "skill": "python-conditions",
+    "secondarySkills": [
+      "python-foundations"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert badge is True\nassert energie >= 50\nassert niveau >= 2\nassert decision == \"ok\"",
+      "stdout": {
+        "expected": "SORTIE AUTORISÉE",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "badge = True\nenergie = 80\nniveau = 2\nif badge and energie >= 50 and niveau >= 2:\n    decision = \"ok\"\n    print(\"SORTIE AUTORISÉE\")\nelif badge:\n    decision = \"attendre\"\nelse:\n    decision = \"refus\"",
+    "acceptedVariants": [
+      "badge = True\nenergie = 80\nniveau = 2\nif not badge:\n    decision = \"refus\"\nelif energie < 50 or niveau < 2:\n    decision = \"attendre\"\nelse:\n    decision = \"ok\"\n    print(\"SORTIE AUTORISÉE\")"
+    ]
+  },
+  {
+    "id": "loop-for",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 1,
+    "type": "code",
+    "title": "Répéter un signal",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Envoie trois bips avec for et range\n",
+    "example": "for tour in range(2):\n    print(\"tic\")",
+    "validation": {
+      "kind": "code",
+      "mode": "stdout",
+      "checks": "assert True",
+      "stdout": {
+        "expected": "bip\nbip\nbip",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "for tour in range(3):\n    print(\"bip\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "loop-range",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 2,
+    "type": "quiz",
+    "title": "Lecture du chronomètre",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Combien de nombres contient range(4) ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 : 0, 1, 2"
+        },
+        {
+          "id": "b",
+          "text": "4 : 0, 1, 2, 3"
+        },
+        {
+          "id": "c",
+          "text": "5 : 0, 1, 2, 3, 4"
+        }
+      ],
+      "acceptedAnswers": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "loop-counter",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 3,
+    "type": "code",
+    "title": "Compte les secondes",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "secondes = []\n# Ajoute 1, 2, 3 et 4 avec une boucle\n",
+    "example": "for numero in range(1, 4):\n    print(numero)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert secondes == [1, 2, 3, 4]"
+    },
+    "hasReference": true,
+    "referenceSolution": "secondes = []\nfor numero in range(1, 5):\n    secondes.append(numero)",
+    "acceptedVariants": [
+      "secondes = list(range(1, 5))"
+    ]
+  },
+  {
+    "id": "loop-predict",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 4,
+    "type": "quiz",
+    "title": "Prédiction temporelle",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "for i in range(2, 5): print(i). Quel est le dernier nombre ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "loop-total",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 5,
+    "type": "code",
+    "title": "Additionne les secondes",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "durees = [2, 3, 5]\ntotal = 0\n# Ajoute chaque durée dans une boucle for\n",
+    "example": "somme = 0\nfor point in [2, 4]:\n    somme += point",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert total == 10"
+    },
+    "hasReference": true,
+    "referenceSolution": "durees = [2, 3, 5]\ntotal = 0\nfor duree in durees:\n    total += duree",
+    "acceptedVariants": [
+      "durees = [2, 3, 5]\ntotal = sum(durees)"
+    ]
+  },
+  {
+    "id": "loop-debug",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 6,
+    "type": "debug",
+    "title": "Débloque le compte à rebours",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "compte = 3\nwhile compte > 0:\n    compte -= 2\nprint(\"départ\")",
+    "example": "while essais > 0:\n    essais -= 1",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert compte == 0",
+      "stdout": {
+        "expected": "départ",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "compte = 3\nwhile compte > 0:\n    print(compte)\n    compte -= 1\nprint(\"départ\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "loop-while",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 7,
+    "type": "code",
+    "title": "Attends le bon signal",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "cycle = 0\n# Répète tant que cycle est inférieur à 3\n",
+    "example": "niveau = 0\nwhile niveau < 2:\n    niveau += 1",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert cycle == 3"
+    },
+    "hasReference": true,
+    "referenceSolution": "cycle = 0\nwhile cycle < 3:\n    cycle += 1",
+    "acceptedVariants": [
+      "cycle = 0\nwhile cycle != 3:\n    cycle += 1"
+    ]
+  },
+  {
+    "id": "loop-navigation",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 8,
+    "type": "code",
+    "title": "Trace la route",
+    "skill": "python-loops",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "# Crée route avec une boucle et range\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert route == [0, 2, 4, 6]"
+    },
+    "hasReference": true,
+    "referenceSolution": "route = []\nfor coordonnee in range(0, 8, 2):\n    route.append(coordonnee)",
+    "acceptedVariants": [
+      "route = [numero * 2 for numero in range(4)]"
+    ]
+  },
+  {
+    "id": "loop-boss",
+    "campaign": "python",
+    "worldId": "time-loop",
+    "world": "La boucle temporelle",
+    "chapter": 3,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Relance le temps",
+    "skill": "python-loops",
+    "secondarySkills": [
+      "python-functions",
+      "python-collections"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert compter([1, 2, 3]) == 6\nassert compter([5, 0, 4]) == 9\nassert compter([]) == 0"
+    },
+    "hasReference": true,
+    "referenceSolution": "def compter(durees):\n    total = 0\n    for duree in durees:\n        total += duree\n    return total",
+    "acceptedVariants": [
+      "def compter(durees):\n    return sum(durees)",
+      "def compter(durees):\n    total = 0\n    index = 0\n    while index < len(durees):\n        total += durees[index]\n        index += 1\n    return total"
+    ]
+  },
+  {
+    "id": "function-define",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 1,
+    "type": "code",
+    "title": "Premier outil",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Crée la fonction double(n)\n",
+    "example": "def carre(nombre):\n    return nombre * nombre",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert double(4) == 8\nassert double(0) == 0"
+    },
+    "hasReference": true,
+    "referenceSolution": "def double(n):\n    return n * 2",
+    "acceptedVariants": [
+      "def double(n):\n    resultat = n + n\n    return resultat"
+    ]
+  },
+  {
+    "id": "function-quiz",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 2,
+    "type": "quiz",
+    "title": "Les pièces d’une fonction",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Que fait return dans une fonction ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il renvoie une valeur à l’endroit où la fonction est appelée"
+        },
+        {
+          "id": "b",
+          "text": "Il répète la fonction à l’infini"
+        },
+        {
+          "id": "c",
+          "text": "Il affiche toujours le texte à l’écran"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "function-greet",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 3,
+    "type": "code",
+    "title": "Salutation personnalisée",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Crée saluer(nom) et renvoie la salutation\n",
+    "example": "def ajouter_un(point):\n    return point + 1",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert saluer(\"Mina\") == \"Salut Mina\"\nassert saluer(\"PIX\") == \"Salut PIX\""
+    },
+    "hasReference": true,
+    "referenceSolution": "def saluer(nom):\n    return \"Salut \" + nom",
+    "acceptedVariants": [
+      "def saluer(nom):\n    return f\"Salut {nom}\""
+    ]
+  },
+  {
+    "id": "function-predict",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 4,
+    "type": "quiz",
+    "title": "Prédis le résultat",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "def ajouter(x): return x + 3. Que renvoie ajouter(4) ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "43"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "function-temperature",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 5,
+    "type": "code",
+    "title": "Convertisseur de bord",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée celsius_vers_kelvin(c)\n",
+    "example": "def minutes_en_secondes(minutes):\n    return minutes * 60",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert celsius_vers_kelvin(0) == 273\nassert celsius_vers_kelvin(10) == 283"
+    },
+    "hasReference": true,
+    "referenceSolution": "def celsius_vers_kelvin(c):\n    return c + 273",
+    "acceptedVariants": [
+      "def celsius_vers_kelvin(c):\n    kelvin = 273 + c\n    return kelvin"
+    ]
+  },
+  {
+    "id": "function-debug-indent",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 6,
+    "type": "debug",
+    "title": "Répare le module",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "def cube(n):\nreturn n * n * n",
+    "example": "def triple(n):\n    return n * 3",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert cube(3) == 27"
+    },
+    "hasReference": true,
+    "referenceSolution": "def cube(n):\n    return n * n * n",
+    "acceptedVariants": []
+  },
+  {
+    "id": "function-max",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 7,
+    "type": "code",
+    "title": "Choisis la meilleure énergie",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée meilleure(a, b)\n",
+    "example": "def premier_element(liste):\n    return liste[0]",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert meilleure(8, 3) == 8\nassert meilleure(2, 9) == 9\nassert meilleure(5, 5) == 5"
+    },
+    "hasReference": true,
+    "referenceSolution": "def meilleure(a, b):\n    if a > b:\n        return a\n    return b",
+    "acceptedVariants": [
+      "def meilleure(a, b):\n    return max(a, b)"
+    ]
+  },
+  {
+    "id": "function-message",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 8,
+    "type": "code",
+    "title": "Message automatique",
+    "skill": "python-functions",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "# Crée message_etat(nom)\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert message_etat(\"radar\") == \"Module : radar\"\nassert message_etat(\"moteur\") == \"Module : moteur\""
+    },
+    "hasReference": true,
+    "referenceSolution": "def message_etat(nom):\n    return \"Module : \" + nom",
+    "acceptedVariants": [
+      "def message_etat(nom):\n    return f\"Module : {nom}\""
+    ]
+  },
+  {
+    "id": "function-boss",
+    "campaign": "python",
+    "worldId": "pix-workshop",
+    "world": "L’atelier de PIX",
+    "chapter": 4,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Outils de PIX",
+    "skill": "python-functions",
+    "secondarySkills": [
+      "python-conditions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert diagnostic(0) == \"recharge\"\nassert diagnostic(19) == \"recharge\"\nassert diagnostic(20) == \"prêt\"\nassert diagnostic(100) == \"prêt\""
+    },
+    "hasReference": true,
+    "referenceSolution": "def diagnostic(energie):\n    if energie < 20:\n        return \"recharge\"\n    return \"prêt\"",
+    "acceptedVariants": [
+      "def diagnostic(energie):\n    return \"recharge\" if energie < 20 else \"prêt\"",
+      "def diagnostic(energie):\n    if energie >= 20:\n        return \"prêt\"\n    else:\n        return \"recharge\""
+    ]
+  },
+  {
+    "id": "cargo-list",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 1,
+    "type": "code",
+    "title": "Liste de départ",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Crée la liste equipement\n",
+    "example": "outils = [\"clé\", \"lampe\"]",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert equipement == [\"carte\", \"eau\", \"radio\"]"
+    },
+    "hasReference": true,
+    "referenceSolution": "equipement = [\"carte\", \"eau\", \"radio\"]",
+    "acceptedVariants": [
+      "equipement = list((\"carte\", \"eau\", \"radio\"))"
+    ]
+  },
+  {
+    "id": "cargo-index-quiz",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 2,
+    "type": "quiz",
+    "title": "Index du cargo",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Dans une liste Python, quel est l’indice du premier élément ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "-1"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "cargo-append",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 3,
+    "type": "code",
+    "title": "Ajoute une réserve",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "equipement = [\"carte\", \"eau\"]\n# Ajoute batterie à la liste\n",
+    "example": "fruits = [\"pomme\"]\nfruits.append(\"poire\")",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert equipement == [\"carte\", \"eau\", \"batterie\"]"
+    },
+    "hasReference": true,
+    "referenceSolution": "equipement = [\"carte\", \"eau\"]\nequipement.append(\"batterie\")",
+    "acceptedVariants": []
+  },
+  {
+    "id": "cargo-multiple",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 4,
+    "type": "quiz",
+    "title": "Capacité de chargement",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "multiple",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a",
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "multiple",
+      "prompt": "Quelles affirmations sur les collections sont vraies ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "append() ajoute un élément à la fin d’une liste"
+        },
+        {
+          "id": "b",
+          "text": "Une clé de dictionnaire permet de retrouver une valeur"
+        },
+        {
+          "id": "c",
+          "text": "Les listes ne peuvent contenir qu’un seul élément"
+        },
+        {
+          "id": "d",
+          "text": "Un dictionnaire s’écrit toujours entre parenthèses"
+        }
+      ],
+      "acceptedAnswers": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "cargo-dictionary",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 5,
+    "type": "code",
+    "title": "Fiche de la réserve",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée un dictionnaire batterie avec nom et quantite\n",
+    "example": "sonde = {\"nom\": \"Ariane\", \"active\": True}",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert batterie[\"nom\"] == \"batterie\"\nassert batterie[\"quantite\"] == 4"
+    },
+    "hasReference": true,
+    "referenceSolution": "batterie = {\"nom\": \"batterie\", \"quantite\": 4}",
+    "acceptedVariants": [
+      "batterie = dict(nom=\"batterie\", quantite=4)"
+    ]
+  },
+  {
+    "id": "cargo-debug-index",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 6,
+    "type": "debug",
+    "title": "Répare l’étiquette",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "reserve = [\"oxygene\", \"eau\"]\npremier = reserve[1]",
+    "example": "outils = [\"clé\", \"lampe\"]\ndebut = outils[0]",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert premier == \"oxygene\""
+    },
+    "hasReference": true,
+    "referenceSolution": "reserve = [\"oxygene\", \"eau\"]\npremier = reserve[0]",
+    "acceptedVariants": []
+  },
+  {
+    "id": "cargo-count",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 7,
+    "type": "code",
+    "title": "Compte les caisses",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "reserves = [\"eau\", \"oxygene\", \"nourriture\", \"outils\"]\n# Calcule nombre_objets\n",
+    "example": "mesures = [12, 14]\nnombre = len(mesures)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert nombre_objets == 4"
+    },
+    "hasReference": true,
+    "referenceSolution": "reserves = [\"eau\", \"oxygene\", \"nourriture\", \"outils\"]\nnombre_objets = len(reserves)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "cargo-manifest",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 8,
+    "type": "code",
+    "title": "Manifeste autonome",
+    "skill": "python-collections",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "# Prépare le manifeste du cargo\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert manifeste == [\"PIX\", \"oxygene\", \"carte\"]"
+    },
+    "hasReference": true,
+    "referenceSolution": "manifeste = [\"PIX\", \"oxygene\", \"carte\"]",
+    "acceptedVariants": [
+      "manifeste = list((\"PIX\", \"oxygene\", \"carte\"))"
+    ]
+  },
+  {
+    "id": "cargo-boss",
+    "campaign": "python",
+    "worldId": "space-cargo",
+    "world": "Le cargo spatial",
+    "chapter": 5,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Cargo prêt",
+    "skill": "python-collections",
+    "secondarySkills": [
+      "python-loops",
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert bilan([2, 3, 5]) == 10\nassert bilan([4, 0]) == 4\nassert bilan([]) == 0"
+    },
+    "hasReference": true,
+    "referenceSolution": "def bilan(stock):\n    total = 0\n    for quantite in stock:\n        total += quantite\n    return total",
+    "acceptedVariants": [
+      "def bilan(stock):\n    return sum(stock)",
+      "def bilan(stock):\n    total = 0\n    index = 0\n    while index < len(stock):\n        total += stock[index]\n        index += 1\n    return total"
+    ]
+  },
+  {
+    "id": "mars-status",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 1,
+    "type": "code",
+    "title": "Annonce de départ",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Prépare et affiche le message de départ\n",
+    "example": "destination = \"lune\"\nprint(destination)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert message == \"Cap sur Mars\"",
+      "stdout": {
+        "expected": "Cap sur Mars",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "message = \"Cap sur Mars\"\nprint(message)",
+    "acceptedVariants": [
+      "message = \"Cap sur \" + \"Mars\"\nprint(message)",
+      "message = f\"Cap sur {'Mars'}\"\nprint(message)"
+    ]
+  },
+  {
+    "id": "mars-predict",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 2,
+    "type": "quiz",
+    "title": "Prédiction de trajectoire",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "for etape in range(1, 4): print(etape). Quel est le dernier affichage ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "mars-checklist",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 3,
+    "type": "code",
+    "title": "Étapes de navigation",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "etapes = []\n# Ajoute 1, 2 et 3 avec une boucle\n",
+    "example": "nombres = []\nfor n in range(2):\n    nombres.append(n)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert etapes == [1, 2, 3]"
+    },
+    "hasReference": true,
+    "referenceSolution": "etapes = []\nfor etape in range(1, 4):\n    etapes.append(etape)",
+    "acceptedVariants": [
+      "etapes = list(range(1, 4))"
+    ]
+  },
+  {
+    "id": "mars-short",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 4,
+    "type": "quiz",
+    "title": "Vocabulaire Python",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "return"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Quel mot-clé renvoie une valeur depuis une fonction ?",
+      "acceptedAnswers": [
+        "return"
+      ]
+    }
+  },
+  {
+    "id": "mars-function",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 5,
+    "type": "code",
+    "title": "Calcul de distance",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée distance_totale(etapes)\n",
+    "example": "def compter_points(points):\n    return sum(points)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert distance_totale([3, 4, 5]) == 12\nassert distance_totale([]) == 0"
+    },
+    "hasReference": true,
+    "referenceSolution": "def distance_totale(etapes):\n    total = 0\n    for distance in etapes:\n        total += distance\n    return total",
+    "acceptedVariants": [
+      "def distance_totale(etapes):\n    return sum(etapes)"
+    ]
+  },
+  {
+    "id": "mars-debug-types",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 6,
+    "type": "debug",
+    "title": "Répare l’afficheur",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "jour = 4\nmessage = \"Jour \" + jour\nprint(message)",
+    "example": "texte = \"niveau \" + str(2)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert message == \"Jour 4\"",
+      "stdout": {
+        "expected": "Jour 4",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "jour = 4\nmessage = \"Jour \" + str(jour)\nprint(message)",
+    "acceptedVariants": [
+      "jour = 4\nmessage = f\"Jour {jour}\"\nprint(message)"
+    ]
+  },
+  {
+    "id": "mars-launch",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 7,
+    "type": "code",
+    "title": "Contrôle autonome",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "energie = 90\n# Crée la condition de lancement\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert autorisation is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "energie = 90\nautorisation = energie >= 70",
+    "acceptedVariants": [
+      "energie = 90\nif energie >= 70:\n    autorisation = True\nelse:\n    autorisation = False"
+    ]
+  },
+  {
+    "id": "mars-crew",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 8,
+    "type": "code",
+    "title": "Compte l’équipage",
+    "skill": "python-integration",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée compter_equipage(noms)\n",
+    "example": "def longueur(mots):\n    return len(mots)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert compter_equipage([\"Ada\", \"Sam\"]) == 2\nassert compter_equipage([]) == 0"
+    },
+    "hasReference": true,
+    "referenceSolution": "def compter_equipage(noms):\n    return len(noms)",
+    "acceptedVariants": [
+      "def compter_equipage(noms):\n    nombre = 0\n    for nom in noms:\n        nombre += 1\n    return nombre"
+    ]
+  },
+  {
+    "id": "mars-boss",
+    "campaign": "python",
+    "worldId": "mars-mission",
+    "world": "Mission Mars",
+    "chapter": 6,
+    "order": 9,
+    "type": "code",
+    "title": "Boss · Arrivée sur Mars",
+    "skill": "python-integration",
+    "secondarySkills": [
+      "python-conditions",
+      "python-loops",
+      "python-functions",
+      "python-collections"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert atterrissage([1, 2, 3], 70) == \"ok\"\nassert atterrissage([1, 0, 3], 70) == \"attente\"\nassert atterrissage([1, 2], 49) == \"attente\"\nassert atterrissage([], 60) == \"ok\""
+    },
+    "hasReference": true,
+    "referenceSolution": "def atterrissage(etapes, energie):\n    etapes_ok = True\n    for etape in etapes:\n        if etape <= 0:\n            etapes_ok = False\n    if etapes_ok and energie >= 50:\n        return \"ok\"\n    return \"attente\"",
+    "acceptedVariants": [
+      "def atterrissage(etapes, energie):\n    if all(etape > 0 for etape in etapes) and energie >= 50:\n        return \"ok\"\n    return \"attente\"",
+      "def atterrissage(etapes, energie):\n    for etape in etapes:\n        if etape <= 0:\n            return \"attente\"\n    if energie < 50:\n        return \"attente\"\n    return \"ok\""
+    ]
+  },
+  {
+    "id": "math-numbers-parity",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 1,
+    "type": "code",
+    "title": "Énergie paire ou impaire",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "nombre = 24\n# Crée pair avec une comparaison\n",
+    "example": "stock = 13\nreste = stock % 2",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert pair is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "nombre = 24\npair = nombre % 2 == 0",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-numbers-order",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 2,
+    "type": "code",
+    "title": "Priorités opératoires",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "# Respecte les priorités opératoires\n",
+    "example": "aire = 4 * 3",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert resultat == 19"
+    },
+    "hasReference": true,
+    "referenceSolution": "resultat = 3 + 2 ** 3 * 2",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-numbers-divisors",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 3,
+    "type": "code",
+    "title": "Inventaire des diviseurs",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "n = 12\ndiviseurs = []\n# Parcours les candidats et garde les diviseurs\n",
+    "example": "jours = []\nfor jour in range(1, 4):\n    jours.append(jour)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert diviseurs == [1, 2, 3, 4, 6, 12]"
+    },
+    "hasReference": true,
+    "referenceSolution": "n = 12\ndiviseurs = []\nfor candidat in range(1, n + 1):\n    if n % candidat == 0:\n        diviseurs.append(candidat)",
+    "acceptedVariants": [
+      "n = 12\ndiviseurs = [candidat for candidat in range(1, n + 1) if n % candidat == 0]"
+    ]
+  },
+  {
+    "id": "math-numbers-division",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 4,
+    "type": "quiz",
+    "title": "Quotient et reste",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "Que renvoient 37 // 5 et 37 % 5 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 et 2"
+        },
+        {
+          "id": "b",
+          "text": "7.4 et 0"
+        },
+        {
+          "id": "c",
+          "text": "8 et 1"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-numbers-debug-abs",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 5,
+    "type": "debug",
+    "title": "Capteur sous zéro",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "variation = -8\nvaleur_absolue = variation\nassert valeur_absolue == 8",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert valeur_absolue == 8"
+    },
+    "hasReference": true,
+    "referenceSolution": "variation = -8\nvaleur_absolue = abs(variation)\nassert valeur_absolue == 8",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-numbers-square-root",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 6,
+    "type": "code",
+    "title": "Distance au carré",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "import math\ncarre = 144\n# Calcule racine avec math.sqrt()\n",
+    "example": "import math\nrayon = 9\ncirconference = 2 * math.pi * rayon",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(racine, 12.0, rel_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ncarre = 144\nracine = math.sqrt(carre)\nprint(racine)",
+    "acceptedVariants": [
+      "import math\ncarre = 144\nracine = math.pow(carre, 0.5)\nprint(racine)"
+    ]
+  },
+  {
+    "id": "math-numbers-prime",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 7,
+    "type": "code",
+    "title": "Vérifier un nombre premier",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "import math\ndef est_premier(n):\n    # Traite d’abord les entiers inférieurs à 2\n    # Cherche un diviseur possible\n    pass\n",
+    "example": "import math\nlimite = math.isqrt(81)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert est_premier(29) is True\nassert est_premier(49) is False\nassert est_premier(1) is False\nassert est_premier(-3) is False"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndef est_premier(n):\n    if n < 2:\n        return False\n    for diviseur in range(2, math.isqrt(n) + 1):\n        if n % diviseur == 0:\n            return False\n    return True",
+    "acceptedVariants": [
+      "import math\ndef est_premier(n):\n    return n >= 2 and all(n % d != 0 for d in range(2, math.isqrt(n) + 1))"
+    ]
+  },
+  {
+    "id": "math-numbers-rounding",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 8,
+    "type": "quiz",
+    "title": "Arrondir une mesure",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "1.26"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Écris le nombre arrondi au centième.",
+      "acceptedAnswers": [
+        "1.26"
+      ]
+    }
+  },
+  {
+    "id": "math-numbers-rounding-functions",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 9,
+    "type": "code",
+    "title": "Bonus : arrondis utiles",
+    "skill": "math-numbers",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "import math\n# Calcule les trois valeurs demandées\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert inferieur == 3\nassert superieur == 4\nassert pi_arrondi == 3.14"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ninferieur = math.floor(3.7)\nsuperieur = math.ceil(3.2)\npi_arrondi = round(math.pi, 2)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-numbers-boss",
+    "campaign": "math",
+    "worldId": "math-numbers",
+    "world": "Nombres et calculs",
+    "chapter": 1,
+    "order": 10,
+    "type": "code",
+    "title": "Répartir le matériel",
+    "skill": "math-numbers",
+    "secondarySkills": [
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert partager(29, 4) == (7, 1)\nassert partager(20, 5) == (4, 0)\nassert partager(0, 3) == (0, 0)"
+    },
+    "hasReference": true,
+    "referenceSolution": "def partager(n, capacite):\n    return divmod(n, capacite)",
+    "acceptedVariants": [
+      "def partager(n, capacite):\n    return (n // capacite, n % capacite)",
+      "def partager(n, capacite):\n    boites = n // capacite\n    reste = n - boites * capacite\n    return boites, reste"
+    ]
+  },
+  {
+    "id": "math-percentages-discount",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 1,
+    "type": "code",
+    "title": "Réduction du ravitaillement",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "import math\nprix = 80\ntaux = 15\n# Calcule prix_final\n",
+    "example": "prix = 50\nprix_avec_taxe = prix * 1.2",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(prix_final, 68, abs_tol=1e-9)",
+      "stdout": {
+        "expected": "68",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\nprix = 80\ntaux = 15\nprix_final = prix * (1 - taux / 100)\nprint(prix_final)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-percentages-coefficient",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 2,
+    "type": "code",
+    "title": "Coefficient multiplicateur",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "import math\ntaux = 20\n# Calcule le coefficient de hausse\n",
+    "example": "taxe = 5\nmontant = 80 * (1 + taxe / 100)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(coefficient, 1.2, abs_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ntaux = 20\ncoefficient = 1 + taux / 100",
+    "acceptedVariants": [
+      "import math\ntaux = 20\ncoefficient = (100 + taux) / 100"
+    ]
+  },
+  {
+    "id": "math-percentages-successive",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 3,
+    "type": "code",
+    "title": "Deux évolutions",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "import math\nbudget = 100\n# Applique successivement -10 %, puis +10 %\n",
+    "example": "montant = 40\nnouveau_montant = montant * 0.75",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(budget_final, 99, abs_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\nbudget = 100\nbudget_final = budget * (1 - 10 / 100) * (1 + 10 / 100)",
+    "acceptedVariants": [
+      "import math\nbudget = 100\nbudget_final = budget * 0.9 * 1.1"
+    ]
+  },
+  {
+    "id": "math-percentages-prediction",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 4,
+    "type": "quiz",
+    "title": "Estimer une part",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "Quelle quantité représente 20 % de 150 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30"
+        },
+        {
+          "id": "b",
+          "text": "75"
+        },
+        {
+          "id": "c",
+          "text": "130"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-percentages-debug-speed",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 5,
+    "type": "debug",
+    "title": "Vitesse du rover",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "import math\ndistance = 36\nduree = 3\nvitesse = duree / distance\nassert vitesse == 12",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(vitesse, 12, abs_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndistance = 36\nduree = 3\nvitesse = distance / duree\nassert math.isclose(vitesse, 12, abs_tol=1e-9)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-percentages-input",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 6,
+    "type": "code",
+    "title": "Entrée du tableau de bord",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "import math\n# Lis la distance puis la durée\n# Convertis les deux valeurs\n# Calcule vitesse\n",
+    "example": "nom = input()\nprint(\"Bonjour \" + nom)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(vitesse, 75, abs_tol=1e-9)",
+      "stdout": {
+        "expected": "75",
+        "match": "contains"
+      }
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndistance = float(input())\nduree = float(input())\nvitesse = distance / duree\nprint(vitesse)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-percentages-short",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 7,
+    "type": "quiz",
+    "title": "Réduction rapide",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "0.8",
+        "0,8"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Saisis le coefficient décimal.",
+      "acceptedAnswers": [
+        "0.8",
+        "0,8"
+      ]
+    }
+  },
+  {
+    "id": "math-percentages-fstring",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 8,
+    "type": "code",
+    "title": "Bonus : message de facturation",
+    "skill": "math-percentages",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "montant = 12.5\n# Crée message avec une f-string\n",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert message == \"Total : 12.5 €\""
+    },
+    "hasReference": true,
+    "referenceSolution": "montant = 12.5\nmessage = f\"Total : {montant} €\"",
+    "acceptedVariants": [
+      "montant = 12.5\nmessage = \"Total : \" + str(montant) + \" €\""
+    ]
+  },
+  {
+    "id": "math-percentages-boss",
+    "campaign": "math",
+    "worldId": "math-percentages",
+    "world": "Pourcentages et grandeurs",
+    "chapter": 2,
+    "order": 9,
+    "type": "code",
+    "title": "Budget du voyage",
+    "skill": "math-percentages",
+    "secondarySkills": [
+      "math-numbers",
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert abs(evolution(100, -10, 10) - 99) < 1e-9\nassert abs(evolution(250, 8, 0) - 270) < 1e-9"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndef evolution(montant, taux1, taux2):\n    return montant * (1 + taux1 / 100) * (1 + taux2 / 100)",
+    "acceptedVariants": [
+      "import math\ndef evolution(montant, taux1, taux2):\n    coefficient1 = 1 + taux1 / 100\n    coefficient2 = 1 + taux2 / 100\n    return montant * coefficient1 * coefficient2"
+    ]
+  },
+  {
+    "id": "math-equations-candidate",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 1,
+    "type": "code",
+    "title": "Vérifier une valeur",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "x = 5\n# Crée est_solution avec les deux membres\n",
+    "example": "gauche = 2 * 4 + 1\ndroite = 9\nok = gauche == droite",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert est_solution is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "x = 5\nest_solution = 3 * x + 5 == 20",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-equations-substitution",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 2,
+    "type": "quiz",
+    "title": "Substitution",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "b"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Choisis x.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "18"
+        }
+      ],
+      "acceptedAnswers": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "math-equations-search",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 3,
+    "type": "code",
+    "title": "Chercher dans un intervalle",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "solutions = []\n# Parcours les entiers de -10 à 10 inclus\n",
+    "example": "candidats = [x for x in range(-3, 4) if x % 2 == 0]",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert solutions == [2]"
+    },
+    "hasReference": true,
+    "referenceSolution": "solutions = []\nfor x in range(-10, 11):\n    if 4 * x + 3 == 11:\n        solutions.append(x)",
+    "acceptedVariants": [
+      "solutions = [x for x in range(-10, 11) if 4 * x + 3 == 11]"
+    ]
+  },
+  {
+    "id": "math-equations-prediction",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 4,
+    "type": "quiz",
+    "title": "Borne de range",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "Quel est le dernier entier produit par range(2, 8) ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-equations-debug-expression",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 5,
+    "type": "debug",
+    "title": "Expression du capteur",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "x = 3\nresultat = 2 * x\nassert resultat == 7",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert resultat == 7"
+    },
+    "hasReference": true,
+    "referenceSolution": "x = 3\nresultat = 2 * x + 1\nassert resultat == 7",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-equations-solve",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 6,
+    "type": "code",
+    "title": "Résoudre ax + b = 0",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "def resoudre(a, b):\n    # Complète le cas a == 0\n    # Renvoie la solution sinon\n    pass\n",
+    "example": "def oppose(n):\n    return -n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert resoudre(2, -8) == 4\nassert resoudre(0, 5) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def resoudre(a, b):\n    if a == 0:\n        return None\n    return -b / a",
+    "acceptedVariants": [
+      "def resoudre(a, b):\n    return None if a == 0 else -b / a"
+    ]
+  },
+  {
+    "id": "math-equations-identity",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 7,
+    "type": "code",
+    "title": "Tester une identité",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "equivalent = False\n# Compare les deux expressions pour chaque x de -3 à 3\n",
+    "example": "for x in range(-2, 3):\n    print(x * x)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert equivalent is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "equivalent = True\nfor x in range(-3, 4):\n    if (x + 2) ** 2 != x ** 2 + 4 * x + 4:\n        equivalent = False",
+    "acceptedVariants": [
+      "equivalent = all((x + 2) ** 2 == x ** 2 + 4 * x + 4 for x in range(-3, 4))"
+    ]
+  },
+  {
+    "id": "math-equations-factorisation",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 8,
+    "type": "code",
+    "title": "Bonus : différence de carrés",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "def difference_carres(x):\n    # Renvoie la différence de deux carrés\n    pass\n\nvalide = True\n# Compare avec (x - 3) * (x + 3)\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert valide is True\nassert difference_carres(7) == 40"
+    },
+    "hasReference": true,
+    "referenceSolution": "def difference_carres(x):\n    return x ** 2 - 9\n\nvalide = True\nfor x in range(-5, 6):\n    if difference_carres(x) != (x - 3) * (x + 3):\n        valide = False",
+    "acceptedVariants": [
+      "def difference_carres(x):\n    return (x - 3) * (x + 3)\nvalide = all(difference_carres(x) == x ** 2 - 9 for x in range(-5, 6))"
+    ]
+  },
+  {
+    "id": "math-equations-short",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 9,
+    "type": "code",
+    "title": "Développer une expression",
+    "skill": "math-equations",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "x = 4\n# Calcule 2 * (x + 3)\n",
+    "example": "largeur = 5\nperimetre_carre = 4 * largeur",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert expression == 14"
+    },
+    "hasReference": true,
+    "referenceSolution": "x = 4\nexpression = 2 * (x + 3)",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-equations-boss",
+    "campaign": "math",
+    "worldId": "math-equations",
+    "world": "Calcul littéral et équations",
+    "chapter": 3,
+    "order": 10,
+    "type": "code",
+    "title": "Retrouver les paramètres",
+    "skill": "math-equations",
+    "secondarySkills": [
+      "python-loops",
+      "python-conditions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert solutions_entieres(2, 3, 11, 5) == [4]\nassert solutions_entieres(1, 0, 0, 2) == [0]\nassert solutions_entieres(0, 2, 3, 2) == []"
+    },
+    "hasReference": true,
+    "referenceSolution": "def solutions_entieres(a, b, c, borne):\n    solutions = []\n    for x in range(-borne, borne + 1):\n        if a * x + b == c:\n            solutions.append(x)\n    return solutions",
+    "acceptedVariants": [
+      "def solutions_entieres(a, b, c, borne):\n    return [x for x in range(-borne, borne + 1) if a * x + b == c]"
+    ]
+  },
+  {
+    "id": "math-functions-affine",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 1,
+    "type": "code",
+    "title": "Premier modèle",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "def f(x):\n    # Renvoie l’expression demandée\n    pass\n",
+    "example": "def triple(n):\n    return 3 * n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert f(5) == 13\nassert f(-2) == -1"
+    },
+    "hasReference": true,
+    "referenceSolution": "def f(x):\n    return 2 * x + 3",
+    "acceptedVariants": [
+      "def f(x):\n    image = 2 * x + 3\n    return image"
+    ]
+  },
+  {
+    "id": "math-functions-return",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 2,
+    "type": "quiz",
+    "title": "Image et fonction",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Choisis la réponse la plus juste.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Renvoie une valeur que le programme peut réutiliser"
+        },
+        {
+          "id": "b",
+          "text": "Affiche toujours la valeur à l’écran"
+        },
+        {
+          "id": "c",
+          "text": "Arrête uniquement une boucle for"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-functions-table",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 3,
+    "type": "code",
+    "title": "Tableau de valeurs",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "images = []\n# Parcours les entiers de -5 à 5 inclus\n# Ajoute l’image de chaque entier\n",
+    "example": "doubles = []\nfor valeur in range(1, 4):\n    doubles.append(2 * valeur)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert images[0] == -7\nassert images[5] == 3\nassert images[-1] == 13\nassert len(images) == 11"
+    },
+    "hasReference": true,
+    "referenceSolution": "images = []\nfor x in range(-5, 6):\n    images.append(2 * x + 3)",
+    "acceptedVariants": [
+      "images = [2 * x + 3 for x in range(-5, 6)]"
+    ]
+  },
+  {
+    "id": "math-functions-prediction",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 4,
+    "type": "quiz",
+    "title": "Image par une parabole",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "prediction",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "prediction",
+      "prompt": "Quelle valeur vaut 2² - 1 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-functions-debug-inverse",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 5,
+    "type": "debug",
+    "title": "Protéger l’inverse",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "def inverse(x):\n    return 1 / x\nassert inverse(0) is None\nassert inverse(4) == 0.25",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert inverse(0) is None\nassert inverse(4) == 0.25"
+    },
+    "hasReference": true,
+    "referenceSolution": "def inverse(x):\n    if x == 0:\n        return None\n    return 1 / x\nassert inverse(0) is None\nassert inverse(4) == 0.25",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-functions-sqrt-domain",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 6,
+    "type": "code",
+    "title": "Domaine de la racine",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "import math\ndef racine(x):\n    # Protège le domaine puis calcule la racine\n    pass\n",
+    "example": "import math\nprint(math.sqrt(25))",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert racine(-1) is None\nassert math.isclose(racine(9), 3.0, abs_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndef racine(x):\n    if x < 0:\n        return None\n    return math.sqrt(x)",
+    "acceptedVariants": [
+      "import math\ndef racine(x):\n    return None if x < 0 else math.sqrt(x)"
+    ]
+  },
+  {
+    "id": "math-functions-quadratic",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 7,
+    "type": "code",
+    "title": "Explorer une trajectoire",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "abscisses = range(-5, 6)\n# Calcule les hauteurs puis repère le maximum\n",
+    "example": "valeurs = [x * x for x in range(4)]\nmaximum = max(valeurs)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert maximum == 5\nassert position_max == 2"
+    },
+    "hasReference": true,
+    "referenceSolution": "abscisses = range(-5, 6)\nhauteurs = [-x ** 2 + 4 * x + 1 for x in abscisses]\nmaximum = max(hauteurs)\nposition_max = list(abscisses)[hauteurs.index(maximum)]",
+    "acceptedVariants": [
+      "abscisses = range(-5, 6)\nhauteurs = []\nfor x in abscisses:\n    hauteurs.append(-x ** 2 + 4 * x + 1)\nmaximum = max(hauteurs)\nposition_max = list(abscisses)[hauteurs.index(maximum)]"
+    ]
+  },
+  {
+    "id": "math-functions-short",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 8,
+    "type": "code",
+    "title": "Maximum observé",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "hauteurs = [2, 5, 3, 4]\n# Trouve la hauteur maximale\n",
+    "example": "temperatures = [18, 21, 19]\nminimum = min(temperatures)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert maximum == 5"
+    },
+    "hasReference": true,
+    "referenceSolution": "hauteurs = [2, 5, 3, 4]\nmaximum = max(hauteurs)",
+    "acceptedVariants": [
+      "hauteurs = [2, 5, 3, 4]\nmaximum = sorted(hauteurs)[-1]"
+    ]
+  },
+  {
+    "id": "math-functions-lambda-bonus",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 9,
+    "type": "code",
+    "title": "Bonus : fonction express",
+    "skill": "math-functions",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "# Crée double avec lambda\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert double(0) == 0\nassert double(7) == 14"
+    },
+    "hasReference": true,
+    "referenceSolution": "double = lambda n: 2 * n",
+    "acceptedVariants": [
+      "double = lambda nombre: nombre + nombre"
+    ]
+  },
+  {
+    "id": "math-functions-boss",
+    "campaign": "math",
+    "worldId": "math-functions",
+    "world": "Fonctions",
+    "chapter": 4,
+    "order": 10,
+    "type": "code",
+    "title": "Comparer deux forfaits",
+    "skill": "math-functions",
+    "secondarySkills": [
+      "math-numbers",
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert moins_cher(4, 2, 10, 1, 5) == \"A\"\nassert moins_cher(4, 2, 10, 1, 7) == \"B\"\nassert moins_cher(4, 2, 10, 1, 6) == \"egal\""
+    },
+    "hasReference": true,
+    "referenceSolution": "def moins_cher(a_fixe, a_unite, b_fixe, b_unite, x):\n    cout_a = a_fixe + a_unite * x\n    cout_b = b_fixe + b_unite * x\n    if cout_a < cout_b:\n        return \"A\"\n    if cout_b < cout_a:\n        return \"B\"\n    return \"egal\"",
+    "acceptedVariants": [
+      "def moins_cher(a_fixe, a_unite, b_fixe, b_unite, x):\n    cout_a, cout_b = a_fixe + a_unite * x, b_fixe + b_unite * x\n    return \"A\" if cout_a < cout_b else \"B\" if cout_b < cout_a else \"egal\""
+    ]
+  },
+  {
+    "id": "math-geometry-midpoint",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 1,
+    "type": "code",
+    "title": "Milieu du segment",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "def milieu(A, B):\n    # Calcule les deux coordonnées moyennes\n    pass\n",
+    "example": "def premier_et_dernier(valeurs):\n    return (valeurs[0], valeurs[-1])",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert milieu((0, 2), (4, 6)) == (2, 4)\nassert milieu((-2, 0), (2, 4)) == (0, 2)"
+    },
+    "hasReference": true,
+    "referenceSolution": "def milieu(A, B):\n    return ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)",
+    "acceptedVariants": [
+      "def milieu(A, B):\n    x = (A[0] + B[0]) / 2\n    y = (A[1] + B[1]) / 2\n    return x, y"
+    ]
+  },
+  {
+    "id": "math-geometry-slope",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 2,
+    "type": "quiz",
+    "title": "Coefficient directeur",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Choisis la valeur.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "18"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-geometry-distance",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 3,
+    "type": "code",
+    "title": "Distance entre deux points",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "import math\ndef distance(A, B):\n    # Calcule les écarts horizontal et vertical\n    # Renvoie la distance\n    pass\n",
+    "example": "import math\nlongueur = math.sqrt(9 + 16)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert math.isclose(distance((0, 0), (3, 4)), 5, abs_tol=1e-9)\nassert math.isclose(distance((-1, 2), (2, 6)), 5, abs_tol=1e-9)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\ndef distance(A, B):\n    dx = B[0] - A[0]\n    dy = B[1] - A[1]\n    return math.sqrt(dx ** 2 + dy ** 2)",
+    "acceptedVariants": [
+      "import math\ndef distance(A, B):\n    return math.hypot(B[0] - A[0], B[1] - A[1])"
+    ]
+  },
+  {
+    "id": "math-geometry-translation",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 4,
+    "type": "code",
+    "title": "Translation",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "point = (2, -1)\nvecteur = (3, 4)\n# Calcule les coordonnées de image\n",
+    "example": "point = (2, 3)\nsymetrique = (-point[0], -point[1])",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert image == (5, 3)"
+    },
+    "hasReference": true,
+    "referenceSolution": "point = (2, -1)\nvecteur = (3, 4)\nimage = (point[0] + vecteur[0], point[1] + vecteur[1])",
+    "acceptedVariants": [
+      "point = (2, -1)\nvecteur = (3, 4)\nx_image = point[0] + vecteur[0]\ny_image = point[1] + vecteur[1]\nimage = (x_image, y_image)"
+    ]
+  },
+  {
+    "id": "math-geometry-debug-alignment",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 5,
+    "type": "debug",
+    "title": "Alignement des balises",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "A = (0, 0)\nB = (2, 2)\nC = (4, 4)\nalignes = (B[0] - A[0]) * (C[1] - A[1]) == (B[1] - A[1]) * (C[0] - A[0]) + 1\nassert alignes is True",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert alignes is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "A = (0, 0)\nB = (2, 2)\nC = (4, 4)\nalignes = (B[0] - A[0]) * (C[1] - A[1]) == (B[1] - A[1]) * (C[0] - A[0])\nassert alignes is True",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-geometry-parallel",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 6,
+    "type": "code",
+    "title": "Comparer deux directions",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "def paralleles(a1, b1, a2, b2):\n    # Compare les coefficients directeurs\n    pass\n",
+    "example": "pente = (y2 - y1) / (x2 - x1)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert paralleles(2, 1, 2, -4) is True\nassert paralleles(2, 1, 3, 1) is False"
+    },
+    "hasReference": true,
+    "referenceSolution": "def paralleles(a1, b1, a2, b2):\n    return a1 == a2",
+    "acceptedVariants": [
+      "def paralleles(a1, b1, a2, b2):\n    return (a1 - a2) == 0 and b1 != b2 or a1 == a2"
+    ]
+  },
+  {
+    "id": "math-geometry-short",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 7,
+    "type": "quiz",
+    "title": "Distance de référence",
+    "skill": "math-geometry",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Quelle est la distance ?",
+      "acceptedAnswers": [
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "math-geometry-boss",
+    "campaign": "math",
+    "worldId": "math-geometry",
+    "world": "Géométrie repérée",
+    "chapter": 5,
+    "order": 8,
+    "type": "code",
+    "title": "Reconnaître un parallélogramme",
+    "skill": "math-geometry",
+    "secondarySkills": [
+      "math-numbers",
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert parallelogramme((0, 0), (4, 0), (5, 3), (1, 3)) is True\nassert parallelogramme((0, 0), (4, 0), (5, 3), (0, 3)) is False"
+    },
+    "hasReference": true,
+    "referenceSolution": "def parallelogramme(A, B, C, D):\n    milieu_ac = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2)\n    milieu_bd = ((B[0] + D[0]) / 2, (B[1] + D[1]) / 2)\n    return milieu_ac == milieu_bd",
+    "acceptedVariants": [
+      "def parallelogramme(A, B, C, D):\n    return A[0] + C[0] == B[0] + D[0] and A[1] + C[1] == B[1] + D[1]"
+    ]
+  },
+  {
+    "id": "math-statistics-mean",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 1,
+    "type": "code",
+    "title": "Temps moyen",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "def moyenne(valeurs):\n    # Protège la liste vide\n    # Calcule la somme et l’effectif\n    pass\n",
+    "example": "temperatures = [18, 20, 22]\ntotal = sum(temperatures)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert moyenne([4, 5, 9]) == 6\nassert moyenne([]) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def moyenne(valeurs):\n    if not valeurs:\n        return None\n    return sum(valeurs) / len(valeurs)",
+    "acceptedVariants": [
+      "def moyenne(valeurs):\n    return None if len(valeurs) == 0 else sum(valeurs) / len(valeurs)"
+    ]
+  },
+  {
+    "id": "math-statistics-outlier",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 2,
+    "type": "quiz",
+    "title": "Moyenne ou médiane ?",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Choisis l’indicateur.",
+      "options": [
+        {
+          "id": "a",
+          "text": "La médiane"
+        },
+        {
+          "id": "b",
+          "text": "La moyenne"
+        },
+        {
+          "id": "c",
+          "text": "Le maximum"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-statistics-median",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 3,
+    "type": "code",
+    "title": "Valeur centrale",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "def mediane(valeurs):\n    # Trie une copie\n    # Traite les effectifs pairs et impairs\n    pass\n",
+    "example": "nombres = [7, 2, 5]\ntries = sorted(nombres)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert mediane([8, 1, 4]) == 4\nassert mediane([1, 2, 7, 8]) == 4.5\nassert mediane([]) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def mediane(valeurs):\n    if not valeurs:\n        return None\n    tries = sorted(valeurs)\n    milieu = len(tries) // 2\n    if len(tries) % 2 == 1:\n        return tries[milieu]\n    return (tries[milieu - 1] + tries[milieu]) / 2",
+    "acceptedVariants": [
+      "def mediane(valeurs):\n    t = sorted(valeurs)\n    n = len(t)\n    if n == 0:\n        return None\n    return t[n // 2] if n % 2 else (t[n // 2 - 1] + t[n // 2]) / 2"
+    ]
+  },
+  {
+    "id": "math-statistics-frequency",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 4,
+    "type": "code",
+    "title": "Fréquence",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "succes = 12\nessais = 40\n# Calcule la fréquence observée\n",
+    "example": "def moyenne(notes):\n    return sum(notes) / len(notes)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert frequence == 0.3"
+    },
+    "hasReference": true,
+    "referenceSolution": "succes = 12\nessais = 40\nfrequence = succes / essais",
+    "acceptedVariants": [
+      "succes = 12\nessais = 40\nfrequence = 0.01 * (100 * succes / essais)"
+    ]
+  },
+  {
+    "id": "math-statistics-debug-range",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 5,
+    "type": "debug",
+    "title": "Parcours des mesures",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "mesures = [1, 2, 3, 4]\ntotal = 0\nfor index in range(len(mesures) - 1):\n    total += mesures[index]\nassert total == 10",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert total == 10"
+    },
+    "hasReference": true,
+    "referenceSolution": "mesures = [1, 2, 3, 4]\ntotal = 0\nfor index in range(len(mesures)):\n    total += mesures[index]\nassert total == 10",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-statistics-quartiles",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 6,
+    "type": "code",
+    "title": "Quartiles documentés",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "def quartiles(valeurs):\n    # Trie les données et calcule les deux rangs\n    pass\n",
+    "example": "effectif = len(donnees)\nminimum = min(donnees)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert quartiles([1, 2, 3, 4, 5, 6, 7, 8]) == (2, 6)\nassert quartiles([5]) == (5, 5)\nassert quartiles([]) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def quartiles(valeurs):\n    if not valeurs:\n        return None\n    tries = sorted(valeurs)\n    n = len(tries)\n    rang_q1 = (n + 3) // 4\n    rang_q3 = (3 * n + 3) // 4\n    return tries[rang_q1 - 1], tries[rang_q3 - 1]",
+    "acceptedVariants": [
+      "def quartiles(valeurs):\n    if len(valeurs) == 0:\n        return None\n    t = sorted(valeurs)\n    n = len(t)\n    return t[(n + 3) // 4 - 1], t[(3 * n + 3) // 4 - 1]"
+    ]
+  },
+  {
+    "id": "math-statistics-weighted",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 7,
+    "type": "code",
+    "title": "Moyenne pondérée",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "valeurs = [12, 18]\neffectifs = [3, 2]\n# Calcule moyenne_ponderee\n",
+    "example": "valeurs = [2, 4, 6]\ntotal = sum(valeurs)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert moyenne_ponderee == 14.4"
+    },
+    "hasReference": true,
+    "referenceSolution": "valeurs = [12, 18]\neffectifs = [3, 2]\nmoyenne_ponderee = sum(valeur * effectif for valeur, effectif in zip(valeurs, effectifs)) / sum(effectifs)",
+    "acceptedVariants": [
+      "valeurs = [12, 18]\neffectifs = [3, 2]\ntotal_pondere = 0\nnombre_total = 0\nfor index in range(len(valeurs)):\n    total_pondere += valeurs[index] * effectifs[index]\n    nombre_total += effectifs[index]\nmoyenne_ponderee = total_pondere / nombre_total"
+    ]
+  },
+  {
+    "id": "math-statistics-compare",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 8,
+    "type": "code",
+    "title": "Comparer deux séries",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "serie_a = [4, 5, 6]\nserie_b = [2, 5, 8]\n# Compare les moyennes et les étendues\n",
+    "example": "serie = [3, 7, 9]\netendue = max(serie) - min(serie)",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert moyennes_egales is True\nassert etendues_differentes is True"
+    },
+    "hasReference": true,
+    "referenceSolution": "serie_a = [4, 5, 6]\nserie_b = [2, 5, 8]\nmoyenne_a = sum(serie_a) / len(serie_a)\nmoyenne_b = sum(serie_b) / len(serie_b)\nmoyennes_egales = moyenne_a == moyenne_b\netendue_a = max(serie_a) - min(serie_a)\netendue_b = max(serie_b) - min(serie_b)\netendues_differentes = etendue_a != etendue_b",
+    "acceptedVariants": [
+      "serie_a = [4, 5, 6]\nserie_b = [2, 5, 8]\nmoyennes_egales = sum(serie_a) * len(serie_b) == sum(serie_b) * len(serie_a)\netendues_differentes = max(serie_a) - min(serie_a) != max(serie_b) - min(serie_b)"
+    ]
+  },
+  {
+    "id": "math-statistics-short",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 9,
+    "type": "quiz",
+    "title": "Étendue",
+    "skill": "math-statistics",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Calcule maximum moins minimum.",
+      "acceptedAnswers": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "math-statistics-boss",
+    "campaign": "math",
+    "worldId": "math-statistics",
+    "world": "Statistiques",
+    "chapter": 6,
+    "order": 10,
+    "type": "code",
+    "title": "Comparer deux équipes",
+    "skill": "math-statistics",
+    "secondarySkills": [
+      "python-loops",
+      "python-collections"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "resultat = bilan([2, 4, 6, 8])\nassert resultat[\"moyenne\"] == 5\nassert resultat[\"mediane\"] == 5\nassert resultat[\"minimum\"] == 2 and resultat[\"maximum\"] == 8 and resultat[\"etendue\"] == 6\nassert bilan([]) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def bilan(donnees):\n    if not donnees:\n        return None\n    tries = sorted(donnees)\n    n = len(tries)\n    milieu = n // 2\n    if n % 2:\n        mediane = tries[milieu]\n    else:\n        mediane = (tries[milieu - 1] + tries[milieu]) / 2\n    return {\"moyenne\": sum(tries) / n, \"mediane\": mediane, \"minimum\": min(tries), \"maximum\": max(tries), \"etendue\": max(tries) - min(tries)}",
+    "acceptedVariants": [
+      "def bilan(donnees):\n    if len(donnees) == 0:\n        return None\n    n = len(donnees)\n    t = sorted(donnees)\n    m = t[n // 2] if n % 2 else (t[n // 2 - 1] + t[n // 2]) / 2\n    return dict(moyenne=sum(t) / n, mediane=m, minimum=min(t), maximum=max(t), etendue=max(t) - min(t))"
+    ]
+  },
+  {
+    "id": "math-probability-frequency",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 1,
+    "type": "code",
+    "title": "Fréquence observée",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "def frequence(resultats, cible):\n    # Compte les succès et protège la liste vide\n    pass\n",
+    "example": "resultats = [1, 2, 2, 3]\nsucces = resultats.count(2)",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert frequence([1, 2, 2, 3], 2) == 0.5\nassert frequence([], 2) is None"
+    },
+    "hasReference": true,
+    "referenceSolution": "def frequence(resultats, cible):\n    if not resultats:\n        return None\n    return resultats.count(cible) / len(resultats)",
+    "acceptedVariants": [
+      "def frequence(resultats, cible):\n    n = len(resultats)\n    if n == 0:\n        return None\n    return sum(1 for valeur in resultats if valeur == cible) / n"
+    ]
+  },
+  {
+    "id": "math-probability-coin",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 2,
+    "type": "quiz",
+    "title": "Univers d’une pièce",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "single",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "a"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "single",
+      "prompt": "Choisis la probabilité.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/2"
+        },
+        {
+          "id": "b",
+          "text": "1/3"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        }
+      ],
+      "acceptedAnswers": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "math-probability-dice",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 3,
+    "type": "code",
+    "title": "Deux dés",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "application",
+    "boss": false,
+    "starter": "favorables = 0\n# Parcours les deux dés de 1 à 6\n# Compte les sommes égales à 7\nproba = 0\n",
+    "example": "issues = [(a, b) for a in range(1, 3) for b in range(1, 3)]",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert abs(proba - 1 / 6) < 1e-9"
+    },
+    "hasReference": true,
+    "referenceSolution": "import math\nfavorables = 0\nfor de1 in range(1, 7):\n    for de2 in range(1, 7):\n        if de1 + de2 == 7:\n            favorables += 1\nproba = favorables / 36",
+    "acceptedVariants": [
+      "import math\nissues = [(a, b) for a in range(1, 7) for b in range(1, 7)]\nproba = sum(1 for a, b in issues if a + b == 7) / len(issues)"
+    ]
+  },
+  {
+    "id": "math-probability-prediction",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 4,
+    "type": "code",
+    "title": "Simulation répétée",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "guided",
+    "boss": false,
+    "starter": "succes = 48\nessais = 100\n# Calcule la fréquence observée\n",
+    "example": "favorables = 2\ntotal = 6\nprobabilite = favorables / total",
+    "validation": {
+      "kind": "code",
+      "mode": "variable",
+      "checks": "assert frequence == 0.48"
+    },
+    "hasReference": true,
+    "referenceSolution": "succes = 48\nessais = 100\nfrequence = succes / essais",
+    "acceptedVariants": [
+      "succes = 48\nessais = 100\nfrequence = 0.48"
+    ]
+  },
+  {
+    "id": "math-probability-debug-bound",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 5,
+    "type": "debug",
+    "title": "Borne du dé",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "debug",
+    "boss": false,
+    "starter": "import random\nrandom.seed(12)\nface = random.randint(0, 0)\nassert 1 <= face <= 6",
+    "validation": {
+      "kind": "code",
+      "mode": "behavior",
+      "checks": "assert 1 <= face <= 6"
+    },
+    "hasReference": true,
+    "referenceSolution": "import random\nrandom.seed(12)\nface = random.randint(1, 6)\nassert 1 <= face <= 6",
+    "acceptedVariants": []
+  },
+  {
+    "id": "math-probability-simulate",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 6,
+    "type": "code",
+    "title": "Simuler une pièce",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "mastery",
+    "boss": false,
+    "starter": "import random\nrandom.seed(17)\n# Simule 100 lancers avec random.randint()\n# Calcule frequence_pile\n",
+    "example": "import random\nrandom.seed(3)\nprint(random.randint(1, 6))",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert 0 <= frequence_pile <= 1\nassert isinstance(frequence_pile, float)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import random\nrandom.seed(17)\nlancers = [random.randint(0, 1) for _ in range(100)]\nfrequence_pile = sum(lancers) / len(lancers)",
+    "acceptedVariants": [
+      "import random\nrandom.seed(17)\nsucces = 0\nfor _ in range(100):\n    succes += random.choice([0, 1])\nfrequence_pile = succes / 100"
+    ]
+  },
+  {
+    "id": "math-probability-short",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 7,
+    "type": "quiz",
+    "title": "Fréquence et pourcentage",
+    "skill": "math-probability",
+    "secondarySkills": [],
+    "difficulty": "short",
+    "boss": false,
+    "validation": {
+      "kind": "quiz",
+      "acceptedAnswers": [
+        "48",
+        "48%"
+      ],
+      "normalization": "trim-lowercase-fr"
+    },
+    "hasReference": false,
+    "acceptedVariants": [],
+    "quiz": {
+      "format": "short",
+      "prompt": "Quel pourcentage cela représente-t-il ?",
+      "acceptedAnswers": [
+        "48",
+        "48%"
+      ]
+    }
+  },
+  {
+    "id": "math-probability-boss",
+    "campaign": "math",
+    "worldId": "math-probability",
+    "world": "Probabilités et simulations",
+    "chapter": 7,
+    "order": 8,
+    "type": "code",
+    "title": "Estimer le risque",
+    "skill": "math-probability",
+    "secondarySkills": [
+      "python-loops",
+      "python-collections",
+      "python-functions"
+    ],
+    "difficulty": "boss",
+    "boss": true,
+    "starter": "# À toi de programmer PIX !\n",
+    "validation": {
+      "kind": "code",
+      "mode": "function",
+      "checks": "assert estimer_pile(0, 5) is None\nassert 0 <= estimer_pile(100, 5) <= 1\nassert estimer_pile(2000, 42) == estimer_pile(2000, 42)"
+    },
+    "hasReference": true,
+    "referenceSolution": "import random\ndef estimer_pile(nombre_essais, graine):\n    if nombre_essais <= 0:\n        return None\n    random.seed(graine)\n    succes = 0\n    for _ in range(nombre_essais):\n        succes += random.randint(0, 1)\n    return succes / nombre_essais",
+    "acceptedVariants": [
+      "import random\ndef estimer_pile(nombre_essais, graine):\n    if nombre_essais <= 0:\n        return None\n    random.seed(graine)\n    lancers = [random.choice((0, 1)) for _ in range(nombre_essais)]\n    return sum(lancers) / len(lancers)"
+    ]
+  }
+]
