@@ -341,7 +341,7 @@ export const worlds: World[] = [
         goal: 'Avec badge=True, energie=80 et niveau=2, calcule decision. Affiche « SORTIE AUTORISÉE » seulement si toutes les règles sont réunies : badge valide, énergie au moins 50 et niveau au moins 2.',
         level: 'boss',
         starter: '# À toi de programmer PIX !\n',
-        validation: { kind: 'code', mode: 'variable', checks: "assert badge is True\nassert energie >= 50\nassert niveau >= 2\nassert decision == \"ok\"", stdout: { expected: "SORTIE AUTORISÉE", match: 'contains' } },
+        validation: { kind: 'code', mode: 'variable', checks: "assert badge is True\nassert energie >= 50\nassert niveau >= 2\nassert decision == \"SORTIE AUTORISÉE\"", stdout: { expected: "SORTIE AUTORISÉE", match: 'contains' } },
         successMessage: 'Le sas s’ouvre ! PIX et toi quittez la base.',
       }),
     ],

@@ -59,6 +59,31 @@ describe('programming activity contracts in the real Python runtime', () => {
     }
   }, 120_000)
 
+  it('enforces multi-scenario contract consistency for function-based bosses', () => {
+    const bosses = programmingActivities.filter((activity) => activity.type === 'code' && activity.level === 'boss')
+    const multiScenarioBosses = bosses.filter((boss) => boss.validation.mode === 'function')
+    expect(multiScenarioBosses).toHaveLength(11)
+
+    for (const boss of multiScenarioBosses) {
+      const fixture = allReferenceSolutions[boss.id]
+      const signature = fixture.solution.match(/^\s*def\s+([A-Za-z_]\w*)\(([^)]*)\)\s*:/m)
+      expect(signature, `${boss.id} reference function signature`).not.toBeNull()
+      if (!signature) continue
+
+      const [, functionName, parametersSource] = signature
+      const parameters = parametersSource.split(',').map((parameter) => parameter.trim().split('=')[0])
+      expect(boss.goal, `${boss.id} goal names its tested function`).toContain(functionName)
+      for (const parameter of parameters) {
+        expect(boss.goal, `${boss.id} goal names parameter ${parameter}`).toContain(parameter)
+        expect(boss.starter, `${boss.id} starter does not fix parameter ${parameter}`)
+          .not.toMatch(new RegExp(`^\\s*${parameter}\\s*=`, 'm'))
+      }
+
+      const calls = boss.validation.checks.match(new RegExp(`\\b${functionName}\\s*\\(`, 'g')) ?? []
+      expect(calls.length, `${boss.id} validation tests multiple input cases`).toBeGreaterThan(1)
+    }
+  })
+
   it('rejects extra output on the first mission even when the requested message appears', async () => {
     const firstMission = worlds[0].activities[0]
     if (firstMission.type === 'quiz') throw new Error('Expected the first activity to be a coding mission.')

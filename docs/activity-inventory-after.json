@@ -574,16 +574,16 @@
     "validation": {
       "kind": "code",
       "mode": "variable",
-      "checks": "assert badge is True\nassert energie >= 50\nassert niveau >= 2\nassert decision == \"ok\"",
+      "checks": "assert badge is True\nassert energie >= 50\nassert niveau >= 2\nassert decision == \"SORTIE AUTORISÉE\"",
       "stdout": {
         "expected": "SORTIE AUTORISÉE",
         "match": "contains"
       }
     },
     "hasReference": true,
-    "referenceSolution": "badge = True\nenergie = 80\nniveau = 2\nif badge and energie >= 50 and niveau >= 2:\n    decision = \"ok\"\n    print(\"SORTIE AUTORISÉE\")\nelif badge:\n    decision = \"attendre\"\nelse:\n    decision = \"refus\"",
+    "referenceSolution": "badge = True\nenergie = 80\nniveau = 2\nif badge and energie >= 50 and niveau >= 2:\n    decision = \"SORTIE AUTORISÉE\"\nelse:\n    decision = \"SORTIE INTERDITE\"\nprint(decision)",
     "acceptedVariants": [
-      "badge = True\nenergie = 80\nniveau = 2\nif not badge:\n    decision = \"refus\"\nelif energie < 50 or niveau < 2:\n    decision = \"attendre\"\nelse:\n    decision = \"ok\"\n    print(\"SORTIE AUTORISÉE\")"
+      "badge = True\nenergie = 80\nniveau = 2\nif not badge or energie < 50 or niveau < 2:\n    decision = \"SORTIE INTERDITE\"\nelse:\n    decision = \"SORTIE AUTORISÉE\"\nprint(decision)"
     ]
   },
   {

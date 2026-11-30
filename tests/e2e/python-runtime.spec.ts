@@ -338,3 +338,40 @@ test('the development-only Activity Inspector verifies the real starter and refe
   await page.getByRole('button', { name: 'Fermer Activity Inspector' }).click()
   await expect(page.getByRole('dialog', { name: 'Activity Inspector' })).toHaveCount(0)
 })
+
+test('Fais passer PIX accepts the exact program stated in the mission', async ({ page }) => {
+  const bossWorld = worlds.find((world) => world.activities.some((activity) => activity.id === 'gate-boss'))
+  if (!bossWorld) throw new Error('Expected the Fais passer PIX boss.')
+  const boss = bossWorld.activities.find((activity) => activity.id === 'gate-boss')
+  if (!boss || boss.type !== 'code') throw new Error('Expected the Fais passer PIX boss to be a coding activity.')
+  const completed = [...worlds, ...mathWorlds].flatMap((world) => world.activities
+    .filter((activity) => activity.id !== 'gate-boss')
+    .map((activity) => getActivityKey(world.id, activity.id)))
+
+  await page.addInitScript(({ key, completedKeys }) => {
+    localStorage.setItem(key, JSON.stringify({ version: 2, xp: 0, completed: completedKeys, drafts: {} }))
+  }, { key: storageKey, completedKeys: completed })
+  await page.goto('/')
+  await page.getByRole('button', { name: new RegExp(bossWorld.title) }).click()
+  await page.locator('.activity-link').filter({ hasText: boss.title }).click()
+  await expect(page.getByRole('heading', { name: 'Fais passer PIX' })).toBeVisible()
+
+  const code = [
+    'badge = True',
+    'energie = 80',
+    'niveau = 2',
+    '',
+    'if badge and energie >= 50 and niveau >= 2:',
+    '    decision = "SORTIE AUTORISÉE"',
+    'else:',
+    '    decision = "SORTIE INTERDITE"',
+    '',
+    'print(decision)',
+  ].join('\n')
+  await page.getByRole('textbox', { name: 'Code Python' }).fill(code)
+  await page.getByRole('button', { name: 'Tester mon programme' }).click()
+
+  await expect(page.locator('.console')).toContainText('SORTIE AUTORISÉE', { timeout: 30_000 })
+  await expect(page.locator('.console-success')).toHaveText('SORTIE AUTORISÉE', { timeout: 30_000 })
+  await expect(page.getByText('Le sas s’ouvre ! PIX et toi quittez la base.')).toBeVisible()
+})

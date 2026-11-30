@@ -39,8 +39,8 @@ export const referenceSolutions: Record<string, ReferenceSolution> = {
     variants: ['badge_valide = True\nenergie_ok = True\nif energie_ok and badge_valide:\n    print("GO")'],
   },
   'gate-boss': {
-    solution: 'badge = True\nenergie = 80\nniveau = 2\nif badge and energie >= 50 and niveau >= 2:\n    decision = "ok"\n    print("SORTIE AUTORISÉE")\nelif badge:\n    decision = "attendre"\nelse:\n    decision = "refus"',
-    variants: ['badge = True\nenergie = 80\nniveau = 2\nif not badge:\n    decision = "refus"\nelif energie < 50 or niveau < 2:\n    decision = "attendre"\nelse:\n    decision = "ok"\n    print("SORTIE AUTORISÉE")'],
+    solution: 'badge = True\nenergie = 80\nniveau = 2\nif badge and energie >= 50 and niveau >= 2:\n    decision = "SORTIE AUTORISÉE"\nelse:\n    decision = "SORTIE INTERDITE"\nprint(decision)',
+    variants: ['badge = True\nenergie = 80\nniveau = 2\nif not badge or energie < 50 or niveau < 2:\n    decision = "SORTIE INTERDITE"\nelse:\n    decision = "SORTIE AUTORISÉE"\nprint(decision)'],
   },
   'loop-for': { solution: 'for tour in range(3):\n    print("bip")' },
   'loop-counter': {
