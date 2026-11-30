@@ -16,7 +16,11 @@ let runtime: Promise<PyodideAPI> | undefined
 
 scope.onmessage = async (event: MessageEvent<RunRequest>) => {
   const { id, code, input, validation } = event.data
-  runtime ??= loadPyodide({ indexURL: `${scope.location.origin}/pyodide/` })
+  const indexURL = new URL(
+    'pyodide/',
+    new URL(import.meta.env.BASE_URL, scope.location.origin),
+  ).href
+  runtime ??= loadPyodide({ indexURL })
   let pyodide: PyodideAPI
   try {
     pyodide = await runtime
