@@ -1,6 +1,17 @@
 import { getActivityKey, worlds } from './content/worlds'
 import { mathWorlds } from './content/mathWorlds'
 import { allCourseIds, courseSheetForId, courseSheetForLegacyId, courseSheets, skillLessons } from './content/courses'
+import {
+  VARIABLE_LAB_VARIANTS,
+  VARIABLE_LAB_LEGACY_STEPS,
+  VARIABLE_LAB_STEPS,
+  createVariableLabProgress,
+  getNextVariableLabStep,
+  type VariableLabAttemptStep,
+  type VariableLabError,
+  type VariableLabProgress,
+  type VariableLabStep,
+} from './lab/labModel'
 
 export type MasteryState = 'discovered' | 'in-progress' | 'consolidate' | 'mastered' | 'review'
 export type TextSize = 'normal' | 'large' | 'very-large'
@@ -54,7 +65,7 @@ export interface CourseLearningRecord {
 }
 
 export interface Progress {
-  version: 6
+  version: 7
   xp: number
   completed: string[]
   drafts: Record<string, string>
@@ -65,6 +76,7 @@ export interface Progress {
   reviewSkills: string[]
   preferences: ReadingPreferences
   deferredCourseReviews: Record<string, number>
+  labProgress: VariableLabProgress
 }
 
 export function emptyCourseLearningRecord(): CourseLearningRecord {
@@ -88,7 +100,7 @@ const defaultPreferences: ReadingPreferences = {
   readingPreset: 'default',
 }
 const fallbackProgress: Progress = {
-  version: 6,
+  version: 7,
   xp: 0,
   completed: [],
   drafts: {},
@@ -99,6 +111,7 @@ const fallbackProgress: Progress = {
   reviewSkills: [],
   preferences: defaultPreferences,
   deferredCourseReviews: {},
+  labProgress: createVariableLabProgress(),
 }
 const activities = [...worlds, ...mathWorlds].flatMap((world) => world.activities.map((activity) => ({
   key: getActivityKey(world.id, activity.id),
@@ -124,13 +137,14 @@ export function normalizeProgress(value: unknown): Progress {
     reviewSkills?: unknown
     preferences?: unknown
     deferredCourseReviews?: unknown
+    labProgress?: unknown
   }
   if (typeof candidate.xp !== 'number' || !Number.isFinite(candidate.xp)) throw new Error('Invalid XP')
 
   if (candidate.version === 1) {
     return { ...fallbackProgress, xp: Math.max(0, Math.floor(candidate.xp)) }
   }
-  if (![2, 3, 4, 5, 6].includes(candidate.version as number) || !Array.isArray(candidate.completed)) {
+  if (![2, 3, 4, 5, 6, 7].includes(candidate.version as number) || !Array.isArray(candidate.completed)) {
     throw new Error('Unsupported progress format')
   }
 
@@ -255,8 +269,9 @@ export function normalizeProgress(value: unknown): Progress {
       }
     }
   }
+  const labProgress = normalizeVariableLabProgress(candidate.labProgress)
   return {
-    version: 6,
+    version: 7,
     xp: Math.max(0, Math.floor(candidate.xp)),
     completed,
     drafts,
@@ -267,6 +282,7 @@ export function normalizeProgress(value: unknown): Progress {
     reviewSkills,
     preferences,
     deferredCourseReviews,
+    labProgress,
   }
 }
 
@@ -279,7 +295,7 @@ export function loadProgress(): Progress {
     if (
       stored
       && typeof stored === 'object'
-      && ('bossLives' in stored || (stored as { version?: unknown }).version !== 6)
+      && ('bossLives' in stored || (stored as { version?: unknown }).version !== 7)
     ) {
       try {
         saveProgress(normalized)
@@ -303,6 +319,118 @@ function finiteNonNegative(value: unknown): number {
 
 function finiteTimestamp(value: unknown): number | undefined {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : undefined
+}
+
+const variableLabErrors = new Set<VariableLabError>([
+  'variable-name-confusion',
+  'assignment-symbol-confusion',
+  'value-confusion',
+  'order-confusion',
+  'overwrite-confusion',
+  'invalid-variable-name',
+  'assignment-vs-comparison',
+  'variable-used-before-assignment',
+  'text-python-transfer-failure',
+])
+
+function isVariableLabStep(value: unknown): value is VariableLabStep {
+  return typeof value === 'string' && (VARIABLE_LAB_STEPS as readonly string[]).includes(value)
+}
+
+function isVariableLabLegacyStep(value: string): boolean {
+  return (VARIABLE_LAB_LEGACY_STEPS as readonly string[]).includes(value)
+}
+
+function normalizeVariableLabProgress(value: unknown): VariableLabProgress {
+  const normalized = createVariableLabProgress()
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return normalized
+  const candidate = value as Record<string, unknown>
+  const rawCompletedSteps = Array.isArray(candidate.completedSteps)
+    ? [...new Set(candidate.completedSteps.filter((step): step is string => typeof step === 'string'))]
+    : []
+  const legacyJourney = candidate.journeyVersion !== 2
+  const completedSet = new Set<VariableLabStep>()
+  if (legacyJourney) {
+    if (rawCompletedSteps.includes('assemble')) completedSet.add('discover')
+    if (rawCompletedSteps.includes('transfer')) completedSet.add('transfer')
+    if (rawCompletedSteps.includes('overwrite')) {
+      completedSet.add('understand')
+      completedSet.add('overwrite')
+    }
+    if (rawCompletedSteps.includes('partial')) completedSet.add('partial')
+    if (rawCompletedSteps.includes('autonomous')) completedSet.add('autonomous')
+  } else {
+    for (const step of rawCompletedSteps) {
+      if (isVariableLabStep(step)) completedSet.add(step)
+    }
+  }
+  const completedSteps = VARIABLE_LAB_STEPS.filter((step) => completedSet.has(step))
+  const steps: VariableLabProgress['steps'] = {}
+  if (candidate.steps && typeof candidate.steps === 'object' && !Array.isArray(candidate.steps)) {
+    for (const [step, item] of Object.entries(candidate.steps)) {
+      if ((!isVariableLabStep(step) && !isVariableLabLegacyStep(step) && step !== 'consolidation') || !item || typeof item !== 'object' || Array.isArray(item)) continue
+      const record = item as Record<string, unknown>
+      const conceptualErrors: Partial<Record<VariableLabError, number>> = {}
+      if (record.conceptualErrors && typeof record.conceptualErrors === 'object' && !Array.isArray(record.conceptualErrors)) {
+        for (const [error, count] of Object.entries(record.conceptualErrors)) {
+          if (variableLabErrors.has(error as VariableLabError) && finiteNonNegative(count) > 0) {
+            conceptualErrors[error as VariableLabError] = finiteNonNegative(count)
+          }
+        }
+      }
+      const normalizedRecord = {
+        attempts: finiteNonNegative(record.attempts),
+        activeMs: finiteNonNegative(record.activeMs),
+        blocksUsed: Array.isArray(record.blocksUsed)
+          ? [...new Set(record.blocksUsed.filter((block): block is string => typeof block === 'string').map((block) => block.slice(0, 120)))].slice(0, 100)
+          : [],
+        conceptualErrors,
+        hintsUsed: finiteNonNegative(record.hintsUsed),
+        succeeded: record.succeeded === true,
+        autonomous: record.autonomous === true,
+        succeededAt: finiteTimestamp(record.succeededAt),
+        contextId: typeof record.contextId === 'string' ? record.contextId.slice(0, 120) : undefined,
+      }
+      steps[step as VariableLabAttemptStep] = normalizedRecord
+    }
+  }
+  const rawConsolidation = candidate.consolidation
+  let consolidation: VariableLabProgress['consolidation']
+  if (rawConsolidation && typeof rawConsolidation === 'object' && !Array.isArray(rawConsolidation)) {
+    const item = rawConsolidation as Record<string, unknown>
+    const dueAt = finiteTimestamp(item.dueAt)
+    if (
+      dueAt !== undefined
+      && typeof item.variantId === 'string'
+      && VARIABLE_LAB_VARIANTS.some((variant) => variant.id === item.variantId)
+    ) {
+      consolidation = {
+        dueAt,
+        variantId: item.variantId.slice(0, 80),
+        attempts: finiteNonNegative(item.attempts),
+        succeededAt: finiteTimestamp(item.succeededAt),
+      }
+    }
+  }
+  const legacyAssembleCurrent = legacyJourney && candidate.currentStep === 'assemble'
+  const requestedStep = isVariableLabStep(candidate.currentStep)
+    ? candidate.currentStep
+      : undefined
+  const currentStep = legacyAssembleCurrent
+    ? getNextVariableLabStep(completedSteps)
+    : requestedStep && (
+    requestedStep === getNextVariableLabStep(completedSteps)
+    || completedSteps.includes(requestedStep)
+  )
+    ? requestedStep
+    : getNextVariableLabStep(completedSteps)
+  return {
+    journeyVersion: 2,
+    currentStep,
+    completedSteps,
+    steps,
+    consolidation,
+  }
 }
 
 function normalizeErrors(value: unknown): Record<string, number> {

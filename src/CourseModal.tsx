@@ -19,6 +19,7 @@ interface CourseModalProps {
   onMarkViewed: (id: string) => void
   onMarkUnderstood: (id: string) => void
   onToggleReview: (id: string) => void
+  onOpenLab: () => void
 }
 
 export function CourseModal({
@@ -37,6 +38,7 @@ export function CourseModal({
   onMarkViewed,
   onMarkUnderstood,
   onToggleReview,
+  onOpenLab,
 }: CourseModalProps) {
   const [expandedWorldId, setExpandedWorldId] = useState(selectedWorldId)
   const selectedWorld = worlds.find((world) => world.worldId === selectedWorldId) ?? worlds[0]
@@ -101,7 +103,7 @@ export function CourseModal({
         <button className="modal-close" onClick={onClose} aria-label="Fermer le cours">×</button>
         <div className="course-header">
           <div className="eyebrow">COURS ET NOTIONS · PROGRESSION LOCALE</div>
-          <h2 id="course-title">Boîte de cours de PIX</h2>
+          <h2 id="course-title" tabIndex={-1}>Boîte de cours de PIX</h2>
           <p>Choisis un monde, puis une fiche courte. PIX garde tes exemples et tes repères de lecture sans les confondre avec la maîtrise.</p>
         </div>
         <div className="course-layout">
@@ -121,6 +123,7 @@ export function CourseModal({
               onMarkViewed={() => onMarkViewed(selectedSheet.id)}
               onMarkUnderstood={() => onMarkUnderstood(selectedSheet.id)}
               onToggleReview={() => onToggleReview(selectedSheet.id)}
+              onOpenLab={onOpenLab}
             />
           ) : (
             <CourseOverview
@@ -209,6 +212,7 @@ function CourseSheetView({
   onMarkViewed,
   onMarkUnderstood,
   onToggleReview,
+  onOpenLab,
 }: {
   sheet: CourseSheet
   progress: Progress
@@ -219,6 +223,7 @@ function CourseSheetView({
   onMarkViewed: () => void
   onMarkUnderstood: () => void
   onToggleReview: () => void
+  onOpenLab: () => void
 }) {
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null)
   const record = progress.courseProgress[sheet.id]
@@ -297,6 +302,8 @@ function CourseSheetView({
         <button className="review-button" onClick={onMarkViewed}>Marquer comme vue</button>
         <button className="primary-button" onClick={onMarkUnderstood}>{record?.understood ? 'Notion comprise ✓' : 'Je pense avoir compris'}</button>
         <button className="review-button" aria-pressed={reviewed} onClick={onToggleReview}>{reviewed ? 'Retirer « À revoir »' : 'Marquer « À revoir »'}</button>
+        {(sheet.id === 'sheet-pix-create-variable' || sheet.id === 'sheet-pix-assignment')
+          && <button className="review-button" onClick={onOpenLab}>Essayer le Laboratoire de PIX</button>}
       </div>
     </article>
   )

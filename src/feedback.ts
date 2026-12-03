@@ -2,6 +2,48 @@ import type { Activity, CodeActivity, DebugActivity } from './content/worlds'
 import type { RunState } from './engine/types'
 
 export function getCodeFeedback(activity: CodeActivity | DebugActivity, error: string | undefined, code: string, state?: RunState): string {
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-geometry-debug-alignment'
+  ) {
+    return 'Les trois points donnés sont alignés. Vérifie que le calcul et son résultat booléen sont stockés sous le nom alignes.'
+  }
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-numbers-square-root'
+  ) {
+    return 'Le résultat attendu est une longueur positive stockée dans racine. Vérifie que tu pars bien du carré de la distance.'
+  }
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-equations-short'
+  ) {
+    return 'Le résultat doit être stocké dans expression. Vérifie que le calcul respecte les parenthèses de la consigne.'
+  }
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-geometry-midpoint'
+  ) {
+    return 'La fonction renvoie un tuple : vérifie que sa première coordonnée est l’abscisse et la seconde l’ordonnée.'
+  }
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-geometry-translation'
+  ) {
+    return 'Vérifie que image conserve l’ordre (abscisse, ordonnée) et que chaque coordonnée est associée à celle du même axe.'
+  }
+  if (
+    (error?.includes('AssertionError') || (!error && state === 'needs-review'))
+    && activity.id === 'math-statistics-frequency'
+  ) {
+    return 'La fréquence demandée est une valeur décimale, pas un pourcentage. Vérifie le sens de succes et essais.'
+  }
+  if (activity.id === 'math-numbers-boss') {
+    return 'Vérifie que n est le nombre d’objets et capacite le maximum par boîte, puis le résultat : boîtes complètes d’abord, objets restants ensuite. Ton code est conservé.'
+  }
+  if (activity.id === 'cargo-boss') {
+    return 'Vérifie que stock représente les quantités à additionner et que le résultat respecte le cas d’une liste vide. Ton code est conservé.'
+  }
   if (activity.type === 'code' && activity.level === 'boss') {
     return 'Tentative non validée. PIX attend un résultat cohérent avec la mission. Ton code est conservé.'
   }

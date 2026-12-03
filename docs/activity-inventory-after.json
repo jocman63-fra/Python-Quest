@@ -1066,7 +1066,6 @@
     "difficulty": "application",
     "boss": false,
     "starter": "# Crée meilleure(a, b)\n",
-    "example": "def premier_element(liste):\n    return liste[0]",
     "validation": {
       "kind": "code",
       "mode": "function",
@@ -1827,7 +1826,7 @@
     "difficulty": "application",
     "boss": false,
     "starter": "import math\ncarre = 144\n# Calcule racine avec math.sqrt()\n",
-    "example": "import math\nrayon = 9\ncirconference = 2 * math.pi * rayon",
+    "example": "import math\nracine_exemple = math.sqrt(25)",
     "validation": {
       "kind": "code",
       "mode": "function",
@@ -1937,7 +1936,7 @@
     "validation": {
       "kind": "code",
       "mode": "function",
-      "checks": "assert partager(29, 4) == (7, 1)\nassert partager(20, 5) == (4, 0)\nassert partager(0, 3) == (0, 0)"
+      "checks": "assert partager(29, 4) == (7, 1)\nassert partager(20, 5) == (4, 0)\nassert partager(0, 3) == (0, 0)\nassert partager(17, 5) == (3, 2)"
     },
     "hasReference": true,
     "referenceSolution": "def partager(n, capacite):\n    return divmod(n, capacite)",
@@ -2458,7 +2457,6 @@
     "difficulty": "guided",
     "boss": false,
     "starter": "x = 4\n# Calcule 2 * (x + 3)\n",
-    "example": "largeur = 5\nperimetre_carre = 4 * largeur",
     "validation": {
       "kind": "code",
       "mode": "variable",
@@ -2804,7 +2802,6 @@
     "difficulty": "guided",
     "boss": false,
     "starter": "def milieu(A, B):\n    # Calcule les deux coordonnées moyennes\n    pass\n",
-    "example": "def premier_et_dernier(valeurs):\n    return (valeurs[0], valeurs[-1])",
     "validation": {
       "kind": "code",
       "mode": "function",
@@ -2900,7 +2897,6 @@
     "difficulty": "guided",
     "boss": false,
     "starter": "point = (2, -1)\nvecteur = (3, 4)\n# Calcule les coordonnées de image\n",
-    "example": "point = (2, 3)\nsymetrique = (-point[0], -point[1])",
     "validation": {
       "kind": "code",
       "mode": "variable",
@@ -3129,7 +3125,6 @@
     "difficulty": "guided",
     "boss": false,
     "starter": "succes = 12\nessais = 40\n# Calcule la fréquence observée\n",
-    "example": "def moyenne(notes):\n    return sum(notes) / len(notes)",
     "validation": {
       "kind": "code",
       "mode": "variable",
@@ -3178,7 +3173,6 @@
     "difficulty": "mastery",
     "boss": false,
     "starter": "def quartiles(valeurs):\n    # Trie les données et calcule les deux rangs\n    pass\n",
-    "example": "effectif = len(donnees)\nminimum = min(donnees)",
     "validation": {
       "kind": "code",
       "mode": "function",

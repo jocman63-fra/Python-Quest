@@ -1,17 +1,23 @@
 import type { CodeValidationSpec } from '../content/worlds'
-import type { RunResult } from './types'
+import type { LabPythonResult, RunResult } from './types'
 
-export type { RunResult } from './types'
+export type { LabPythonResult, RunResult } from './types'
+
+type WorkerResult = RunResult | LabPythonResult
 
 interface WorkerResponse {
   id: number
-  result?: RunResult
+  result?: WorkerResult
   error?: string
 }
 
+type WorkerRequest =
+  | { mode: 'activity'; code: string; input: string; validation: CodeValidationSpec }
+  | { mode: 'lab'; code: string; inspectVariable: string }
+
 let worker: Worker | undefined
 let nextId = 1
-const pending = new Map<number, { resolve: (result: RunResult) => void; reject: (error: Error) => void; timer: number }>()
+const pending = new Map<number, { resolve: (result: WorkerResult) => void; reject: (error: Error) => void; timer: number }>()
 
 function failWorker(instance: Worker, error: Error) {
   for (const request of pending.values()) {
@@ -45,16 +51,30 @@ function createWorker() {
   return instance
 }
 
-export function runPython(code: string, input: string, validation: CodeValidationSpec, timeoutMs = 20000): Promise<RunResult> {
+function sendRequest<T extends WorkerResult>(request: WorkerRequest, timeoutMs: number): Promise<T> {
   const id = nextId++
   const instance = worker ?? (worker = createWorker())
   return new Promise((resolve, reject) => {
     const timer = window.setTimeout(() => {
       failWorker(instance, new PythonRunnerError(`Temps maximal dépassé (${Math.round(timeoutMs / 1000)} s). Le moteur a été réinitialisé; vérifie ton code.`, 'timeout'))
     }, timeoutMs)
-    pending.set(id, { resolve, reject, timer })
-    instance.postMessage({ id, code, input, validation })
+    pending.set(id, { resolve: (result) => resolve(result as T), reject, timer })
+    instance.postMessage({ id, ...request })
   })
+}
+
+export function runPython(code: string, input: string, validation: CodeValidationSpec, timeoutMs = 20000): Promise<RunResult> {
+  return sendRequest<RunResult>({ mode: 'activity', code, input, validation }, timeoutMs)
+}
+
+export function runPythonLab(code: string, inspectVariable: string, timeoutMs = 20000): Promise<LabPythonResult> {
+  const missingVariable: LabPythonResult['variable'] = { exists: false, type: null, repr: null }
+  return Promise.resolve().then(() => sendRequest<LabPythonResult>({ mode: 'lab', code, inspectVariable }, timeoutMs)).catch((error: unknown) => ({
+    state: error instanceof PythonRunnerError && error.failureType === 'timeout' ? 'timeout' : 'engine-error',
+    output: '',
+    error: error instanceof Error ? error.message : String(error),
+    variable: missingVariable,
+  }))
 }
 
 export class PythonRunnerError extends Error {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { courseSheets } from './content/courses'
+import { createVariableLabProgress } from './lab/labModel'
 import { loadProgress, normalizeProgress, saveProgress } from './progress'
 
 describe('saved progress', () => {
@@ -9,7 +10,7 @@ describe('saved progress', () => {
 
   it('starts fresh and round-trips progress and code drafts', () => {
     expect(loadProgress()).toEqual({
-      version: 6,
+      version: 7,
       xp: 0,
       completed: [],
       drafts: {},
@@ -27,9 +28,10 @@ describe('saved progress', () => {
         displayDensity: 'standard',
         readingPreset: 'default',
       },
+      labProgress: createVariableLabProgress(),
     })
     const progress = {
-      version: 6 as const,
+      version: 7 as const,
       xp: 20,
       completed: ['pix-awakening:pix-hello'],
       drafts: { 'pix-awakening:pix-boss': '# mon essai' },
@@ -47,6 +49,24 @@ describe('saved progress', () => {
         displayDensity: 'comfort' as const,
         readingPreset: 'custom' as const,
       },
+      labProgress: {
+        journeyVersion: 2 as const,
+        currentStep: 'discover' as const,
+        completedSteps: ['discover' as const],
+        steps: {
+          discover: {
+            attempts: 2,
+            activeMs: 1200,
+            blocksUsed: ['variable-energie'],
+            conceptualErrors: { 'variable-name-confusion': 1 },
+            hintsUsed: 1,
+            succeeded: true,
+            autonomous: false,
+            succeededAt: 12345,
+          },
+        },
+        consolidation: { dueAt: 86_400_000, variantId: 'tools-review', attempts: 0 },
+      },
     }
     saveProgress(progress)
     expect(loadProgress()).toEqual(progress)
@@ -55,7 +75,7 @@ describe('saved progress', () => {
   it('migrates the earlier format without marking obsolete missions as complete', () => {
     const migrated = normalizeProgress({ version: 1, xp: 80, completed: ['bases:hello'] })
     expect(migrated).toMatchObject({
-      version: 6,
+      version: 7,
       xp: 80,
       completed: [],
       drafts: {},
@@ -73,6 +93,7 @@ describe('saved progress', () => {
         displayDensity: 'standard',
         readingPreset: 'default',
       },
+      labProgress: createVariableLabProgress(),
     })
   })
 
@@ -87,7 +108,7 @@ describe('saved progress', () => {
     expect(normalized.completed).toEqual(['pix-awakening:pix-hello'])
     expect(normalized.drafts).toEqual({ 'pix-awakening:pix-boss': 'print("PIX")' })
     expect(normalized).not.toHaveProperty('bossLives')
-    expect(normalized.version).toBe(6)
+    expect(normalized.version).toBe(7)
     expect(normalized.preferences.textSize).toBe('large')
   })
 
@@ -108,7 +129,7 @@ describe('saved progress', () => {
   it('falls back to fresh progress when stored data is malformed', () => {
     localStorage.setItem('python-quest-progress-v1', '{')
     expect(loadProgress()).toEqual({
-      version: 6,
+      version: 7,
       xp: 0,
       completed: [],
       drafts: {},
@@ -126,6 +147,7 @@ describe('saved progress', () => {
         displayDensity: 'standard',
         readingPreset: 'default',
       },
+      labProgress: createVariableLabProgress(),
     })
     expect(() => normalizeProgress({ version: 9, xp: 1, completed: [] })).toThrow()
   })
@@ -140,7 +162,7 @@ describe('saved progress', () => {
       reviewSkills: ['python-foundations', 'unknown'],
       bossLives: { 'pix-awakening:pix-boss': 0 },
     })
-    expect(migrated.version).toBe(6)
+    expect(migrated.version).toBe(7)
     expect(migrated.completed).toEqual(['pix-awakening:pix-hello'])
     expect(migrated.courseDrafts).toEqual({ [courseSheets[0].id]: 'print("autre")' })
     expect(migrated.reviewSkills).toEqual(['python-foundations'])
@@ -168,7 +190,7 @@ describe('saved progress', () => {
       bossLives: { 'pix-awakening:pix-boss': 0 },
     })
     expect(migrated).toMatchObject({
-      version: 6,
+      version: 7,
       xp: 105,
       completed: ['pix-awakening:pix-hello'],
       drafts: { 'pix-awakening:pix-boss': 'print("PIX est prêt")' },
@@ -209,5 +231,128 @@ describe('saved progress', () => {
       readingPreset: 'default',
     })
     expect(migrated.xp).toBe(15)
+  })
+
+  it('loads version 6 progress intact and initializes the optional lab', () => {
+    localStorage.setItem('python-quest-progress-v1', JSON.stringify({
+      version: 6,
+      xp: 46,
+      completed: ['pix-awakening:pix-hello'],
+      drafts: { 'pix-awakening:pix-boss': 'print("PIX")' },
+      reviewSkills: ['python-foundations'],
+    }))
+    const migrated = loadProgress()
+
+    expect(migrated).toMatchObject({
+      version: 7,
+      xp: 46,
+      completed: ['pix-awakening:pix-hello'],
+      drafts: { 'pix-awakening:pix-boss': 'print("PIX")' },
+      reviewSkills: ['python-foundations'],
+      labProgress: createVariableLabProgress(),
+    })
+    expect(JSON.parse(localStorage.getItem('python-quest-progress-v1') ?? '{}').version).toBe(7)
+  })
+
+  it('drops malformed lab fields while preserving valid lab progress', () => {
+    const normalized = normalizeProgress({
+      version: 7,
+      xp: 5,
+      completed: [],
+      labProgress: {
+        currentStep: 'not-a-step',
+        completedSteps: ['discover', 'unknown', 'assemble', 'discover'],
+        steps: {
+          discover: {
+            attempts: -3,
+            activeMs: 'bad',
+            blocksUsed: ['variable-energie', 4, 'variable-energie'],
+            conceptualErrors: { 'variable-name-confusion': 2, unsupported: 20 },
+            hintsUsed: 1.8,
+            succeeded: true,
+            autonomous: 'yes',
+            succeededAt: -1,
+          },
+          unknown: { attempts: 9, succeeded: true },
+        },
+        consolidation: { dueAt: 12, variantId: 'unknown-variant', attempts: -1 },
+      },
+    })
+
+    expect(normalized.labProgress).toEqual({
+      journeyVersion: 2,
+      currentStep: 'transfer',
+      completedSteps: ['discover'],
+      steps: {
+        discover: {
+          attempts: 0,
+          activeMs: 0,
+          blocksUsed: ['variable-energie'],
+          conceptualErrors: { 'variable-name-confusion': 2 },
+          hintsUsed: 1,
+          succeeded: true,
+          autonomous: false,
+          succeededAt: undefined,
+          contextId: undefined,
+        },
+      },
+      consolidation: undefined,
+    })
+  })
+
+  it('does not treat the old discovery quiz as the new first build exercise', () => {
+    const normalized = normalizeProgress({
+      version: 7,
+      xp: 0,
+      completed: [],
+      labProgress: {
+        currentStep: 'assemble',
+        completedSteps: ['discover'],
+        steps: {
+          discover: {
+            attempts: 3,
+            activeMs: 1200,
+            blocksUsed: [],
+            conceptualErrors: {},
+            hintsUsed: 0,
+            succeeded: true,
+            autonomous: false,
+          },
+        },
+      },
+    })
+
+    expect(normalized.labProgress).toMatchObject({
+      journeyVersion: 2,
+      currentStep: 'discover',
+      completedSteps: [],
+      steps: { discover: { succeeded: true, attempts: 3 } },
+    })
+  })
+
+  it('maps a completed legacy assembly to the new first step without moving returning learners backward', () => {
+    const normalized = normalizeProgress({
+      version: 7,
+      xp: 0,
+      completed: [],
+      labProgress: {
+        currentStep: 'understand',
+        completedSteps: ['discover', 'assemble'],
+        steps: {
+          discover: { attempts: 3, succeeded: true },
+          assemble: { attempts: 2, succeeded: true },
+        },
+      },
+    })
+
+    expect(normalized.labProgress).toMatchObject({
+      journeyVersion: 2,
+      currentStep: 'transfer',
+      completedSteps: ['discover'],
+      steps: {
+        discover: { attempts: 3, succeeded: true },
+        assemble: { attempts: 2, succeeded: true },
+      },
+    })
   })
 })

@@ -130,10 +130,57 @@ describe('course review topics', () => {
       preferences: { textSize: 'very-large' },
     })
 
-    expect(progress.version).toBe(6)
+    expect(progress.version).toBe(7)
     expect(progress.courseProgress[matchingSheet.id]).toMatchObject({ markedForReview: true, viewed: true })
     expect(progress.courseDrafts[matchingSheet.id]).toBe('print("brouillon conservé")')
     expect(progress.preferences.textSize).toBe('very-large')
     expect(collectReviewTopics(progress)[0]?.id).toBe(matchingSheet.id)
+  })
+
+  it('recommends the optional lab when foundation work shows variable-name confusion', () => {
+    const progress = normalizeProgress({
+      version: 7,
+      xp: 0,
+      completed: [],
+      reviewSkills: ['python-foundations'],
+      learning: {
+        'pix-awakening:pix-status': {
+          skill: 'python-foundations',
+          attempts: 1,
+          finalSuccess: false,
+          errors: { 'undefined-name': 1 },
+        },
+      },
+    })
+
+    expect(collectReviewTopics(progress)).toMatchObject([{
+      skill: 'python-foundations',
+      adaptive: true,
+      labRecommended: true,
+    }])
+  })
+
+  it('adds a lab consolidation review only after its due timestamp', () => {
+    const progress = normalizeProgress({
+      version: 7,
+      xp: 0,
+      completed: [],
+      labProgress: {
+        currentStep: 'autonomous',
+        completedSteps: ['discover', 'assemble', 'understand', 'overwrite', 'transfer', 'partial', 'autonomous'],
+        steps: {},
+        consolidation: { dueAt: 24_000, variantId: 'tools-review', attempts: 0 },
+      },
+    })
+
+    expect(collectReviewTopics(progress, 23_999)).toEqual([])
+    expect(collectReviewTopics(progress, 24_000)).toMatchObject([{
+      id: 'pix-variables',
+      title: 'Consolider les variables et l’affectation',
+      status: 'À revoir',
+      due: true,
+      labReview: true,
+      labRecommended: true,
+    }])
   })
 })

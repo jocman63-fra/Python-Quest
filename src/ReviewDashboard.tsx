@@ -5,6 +5,7 @@ interface ReviewDashboardProps {
   topics: ReviewTopic[]
   onClose: () => void
   onOpenCourse: (sheetId: string) => void
+  onOpenLab: () => void
   onPractice: (skill: string) => void
   onDefer: (sheetId: string) => void
   onMastered: (sheetId: string) => void
@@ -14,6 +15,7 @@ export function ReviewDashboard({
   topics,
   onClose,
   onOpenCourse,
+  onOpenLab,
   onPractice,
   onDefer,
   onMastered,
@@ -61,10 +63,17 @@ export function ReviewDashboard({
                     : 'aucune tentative enregistrée'}
                 </p>
                 <div className="review-topic-actions">
-                  <button className="primary-button" onClick={() => onPractice(topic.skill)} aria-label={`Faire un exercice sur ${topic.title}`}>Faire un exercice</button>
-                  <button className="review-button" onClick={() => onOpenCourse(topic.id)}>Lire la fiche</button>
-                  <button className="review-button" onClick={() => onDefer(topic.id)}>Reporter d’un jour</button>
-                  <button className="review-button" onClick={() => onMastered(topic.id)}>Je maîtrise maintenant</button>
+                  {topic.labReview ? (
+                    <button className="primary-button" onClick={onOpenLab}>Réviser dans le Laboratoire de PIX</button>
+                  ) : (
+                    <>
+                      <button className="primary-button" onClick={() => onPractice(topic.skill)} aria-label={`Faire un exercice sur ${topic.title}`}>Faire un exercice</button>
+                      <button className="review-button" onClick={() => onOpenCourse(topic.id)}>Lire la fiche</button>
+                      {topic.labRecommended && <button className="review-button" onClick={onOpenLab}>Explorer le laboratoire des variables</button>}
+                      <button className="review-button" onClick={() => onDefer(topic.id)}>Reporter d’un jour</button>
+                      <button className="review-button" onClick={() => onMastered(topic.id)}>Je maîtrise maintenant</button>
+                    </>
+                  )}
                 </div>
               </article>
             ))}

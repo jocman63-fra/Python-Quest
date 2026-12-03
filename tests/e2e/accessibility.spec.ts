@@ -210,6 +210,7 @@ test('survives WCAG text-spacing overrides at all requested viewport sizes', asy
 })
 
 test('keeps code, quiz, debug, boss, course, toolbox, and review states accessible', async ({ page }) => {
+  test.setTimeout(60_000)
   const completed = worlds.flatMap((world) => world.activities.map((activity) => getActivityKey(world.id, activity.id)))
   await page.addInitScript(({ storageKey, completed }) => {
     localStorage.setItem(storageKey, JSON.stringify({

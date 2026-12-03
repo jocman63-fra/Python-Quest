@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { getActivityKey, gradeQuiz, worlds, type Activity, type CodeActivity, type QuizActivity } from './content/worlds'
 import { mathWorlds } from './content/mathWorlds'
 import { courseForSkill, courseForWorld, coursePages, courseSheetForId, courseSheets } from './content/courses'
 import { CourseModal } from './CourseModal'
 import { ReviewDashboard } from './ReviewDashboard'
 import { collectReviewTopics } from './reviewTopics'
+import { VariableLab } from './lab/VariableLab.tsx'
 import { getActivityFeedback } from './feedback'
 import { bossSupport, emptyLearningRecord, incrementHintUse, markActivityAbandoned, recordActivityOutcome, shouldCountActiveTime } from './learning'
 import {
@@ -50,6 +51,7 @@ function App() {
   const [reviewingKey, setReviewingKey] = useState('')
   const [targetedPracticeReturn, setTargetedPracticeReturn] = useState<{ campaign: CampaignId; worldIndex: number; activityIndex: number } | null>(null)
   const [showToolbox, setShowToolbox] = useState(false)
+  const [showVariableLab, setShowVariableLab] = useState(false)
   const [showCourse, setShowCourse] = useState(false)
   const [selectedCourseId, setSelectedCourseId] = useState('')
   const [selectedCourseSheetId, setSelectedCourseSheetId] = useState('')
@@ -59,21 +61,25 @@ function App() {
   const [qaInspector, setQaInspector] = useState<InspectorComponent | null>(null)
   const [showQaInspector, setShowQaInspector] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const [settingsOpenedInLab, setSettingsOpenedInLab] = useState(false)
   const [showAssessmentSetup, setShowAssessmentSetup] = useState(false)
   const [assessmentKind, setAssessmentKind] = useState<AssessmentKind>('python')
   const [assessmentMinutes, setAssessmentMinutes] = useState(10)
   const [assessment, setAssessment] = useState<AssessmentSession | null>(null)
   const [assessmentSeconds, setAssessmentSeconds] = useState(0)
+  const [reviewClock, setReviewClock] = useState(Date.now())
+  const closeVariableLab = useCallback(() => setShowVariableLab(false), [])
   const progressRef = useRef(progress)
   const fileInput = useRef<HTMLInputElement>(null)
   const settingsTriggerRef = useRef<HTMLButtonElement>(null)
+  const labSettingsTriggerRef = useRef<HTMLButtonElement>(null)
   const settingsCloseRef = useRef<HTMLButtonElement>(null)
   const reviewTriggerRef = useRef<HTMLButtonElement>(null)
   const world = campaignWorlds[worldIndex]
   const activity = world.activities[activityIndex]
   const activityKey = getActivityKey(world.id, activity.id)
   const completed = useMemo(() => new Set(progress.completed), [progress.completed])
-  const reviewTopics = useMemo(() => collectReviewTopics(progress), [progress])
+  const reviewTopics = useMemo(() => collectReviewTopics(progress, reviewClock), [progress, reviewClock])
   const isComplete = completed.has(activityKey)
   const isBoss = activity.type === 'code' && activity.level === 'boss'
   const learning = progress.learning[activityKey] ?? emptyLearningRecord(activity.skill)
@@ -82,15 +88,18 @@ function App() {
   const currentCourse = courseForWorld(world.id)
   const skillCourse = courseForSkill(activity.skill)
   const goalParts = goalSegments(activity.goal)
+  const labReviewDueAt = progress.labProgress.consolidation?.dueAt
 
-  function persist(next: Progress) {
+  function persist(next: Progress): boolean {
     progressRef.current = next
     setProgress(next)
     try {
       saveProgress(next)
       setNotice('')
+      return true
     } catch (error) {
       setNotice(`Progression conservée uniquement jusqu’à la fermeture : ${error instanceof Error ? error.message : String(error)}`)
+      return false
     }
   }
 
@@ -120,9 +129,26 @@ function App() {
     })
   }
 
-  function closeSettings() {
+  const closeSettings = useCallback(() => {
     setShowSettings(false)
-    window.requestAnimationFrame(() => settingsTriggerRef.current?.focus())
+    window.requestAnimationFrame(() => {
+      const trigger = settingsOpenedInLab && showVariableLab
+        ? labSettingsTriggerRef.current
+        : settingsTriggerRef.current
+      trigger?.focus()
+    })
+    setSettingsOpenedInLab(false)
+  }, [settingsOpenedInLab, showVariableLab])
+
+  function openSettings() {
+    setSettingsOpenedInLab(false)
+    setShowSettings(true)
+  }
+
+  function openLabSettings(trigger: HTMLButtonElement) {
+    labSettingsTriggerRef.current = trigger
+    setSettingsOpenedInLab(true)
+    setShowSettings(true)
   }
 
   useEffect(() => {
@@ -163,7 +189,7 @@ function App() {
     const interval = window.setInterval(() => {
       const now = Date.now()
       const elapsed = Math.min(now - lastTick, 2000)
-      if (!showCourse && !showReviewDashboard && !showSettings && shouldCountActiveTime({
+      if (!showCourse && !showReviewDashboard && !showSettings && !showVariableLab && shouldCountActiveTime({
         visible: document.visibilityState === 'visible',
         focused: document.hasFocus(),
         lastInteractionAt,
@@ -195,7 +221,16 @@ function App() {
       window.removeEventListener('pagehide', flush)
       flush()
     }
-  }, [activityKey, activity.skill, showCourse, showReviewDashboard, showSettings])
+  }, [activityKey, activity.skill, showCourse, showReviewDashboard, showSettings, showVariableLab])
+
+  useEffect(() => {
+    if (labReviewDueAt === undefined) return
+    const timer = window.setTimeout(
+      () => setReviewClock(Date.now()),
+      Math.max(0, labReviewDueAt - Date.now()),
+    )
+    return () => window.clearTimeout(timer)
+  }, [labReviewDueAt])
 
   useEffect(() => {
     if (!showSettings) return
@@ -203,7 +238,7 @@ function App() {
   }, [showSettings])
 
   useEffect(() => {
-    if (!showSettings && !showToolbox && !showCourse && !showReviewDashboard && !showAssessmentSetup) return
+    if (showVariableLab || (!showSettings && !showToolbox && !showCourse && !showReviewDashboard && !showAssessmentSetup)) return
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       if (showSettings) closeSettings()
@@ -214,7 +249,7 @@ function App() {
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [showAssessmentSetup, showCourse, showReviewDashboard, showSettings, showToolbox])
+  }, [closeSettings, showAssessmentSetup, showCourse, showReviewDashboard, showSettings, showToolbox, showVariableLab])
 
   useEffect(() => {
     if (!showCourse || !selectedCourseSheetId) return
@@ -384,6 +419,26 @@ function App() {
 
   function openCurrentCourse() {
     openCourse(currentCourse?.worldId ?? '')
+  }
+
+  function openVariableLab() {
+    setShowVariableLab(true)
+  }
+
+  function openLabCourse() {
+    openCourseSheet('sheet-pix-assignment')
+    setShowToolbox(false)
+    setShowReviewDashboard(false)
+    setShowVariableLab(false)
+    window.requestAnimationFrame(() => document.getElementById('course-title')?.focus())
+  }
+
+  function continueFromLab() {
+    setShowCourse(false)
+    setShowToolbox(false)
+    setShowReviewDashboard(false)
+    setShowVariableLab(false)
+    openActivityKey(getActivityKey('pix-awakening', 'pix-status'))
   }
 
   function openReviewDashboard() {
@@ -754,8 +809,7 @@ function App() {
     if (!file) return
     try {
       const imported = normalizeProgress(JSON.parse(await file.text()) as unknown)
-      persist(imported)
-      setNotice('Progression importée.')
+      if (persist(imported)) setNotice('Progression importée.')
     } catch {
       setNotice('Fichier invalide : la progression n’a pas été modifiée.')
     }
@@ -785,7 +839,7 @@ function App() {
             <span aria-hidden="true">✦</span> {progress.xp} XP
           </div>
           <button className="icon-button" onClick={() => setShowToolbox(true)} title="Boîte à outils Python" aria-label="Ouvrir la boîte à outils Python">⌘</button>
-          <button ref={settingsTriggerRef} className="icon-button" onClick={() => setShowSettings(true)} title="Réglages" aria-label="Ouvrir les réglages">⚙</button>
+          <button ref={settingsTriggerRef} className="icon-button" onClick={openSettings} title="Réglages" aria-label="Ouvrir les réglages">⚙</button>
           <button className="icon-button" onClick={exportProgress} title="Exporter ma progression" aria-label="Exporter ma progression">↥</button>
           <button className="icon-button" onClick={() => fileInput.current?.click()} title="Importer une progression" aria-label="Importer une progression">↧</button>
           <input
@@ -803,7 +857,7 @@ function App() {
         </div>
       </header>
 
-      <main className="layout">
+      <main className="layout" inert={showSettings}>
         <aside className="sidebar" aria-label="Parcours d’apprentissage">
           <div className="sidebar-label">TON VOYAGE AVEC PIX</div>
           <nav className="campaign-tabs" aria-label="Campagnes">
@@ -821,6 +875,7 @@ function App() {
           </div>
           <div className="study-modes" aria-label="Modes d’apprentissage">
             <button onClick={openCurrentCourse}>Cours de ce monde</button>
+            <button onClick={openVariableLab}>Ouvrir le Laboratoire de PIX</button>
             <button ref={reviewTriggerRef} onClick={openReviewDashboard}>Notions à revoir{reviewTopics.length > 0 && ` · ${reviewTopics.length}`}</button>
             <button onClick={openQuickReview}>Révision rapide {progress.reviews.filter((review) => review.dueAfterCompleted <= completed.size).length > 0 && `· ${progress.reviews.filter((review) => review.dueAfterCompleted <= completed.size).length}`}</button>
             <button onClick={openUnfinishedActivity}>Exercices à revoir</button>
@@ -1043,13 +1098,19 @@ function App() {
           </div>
         </section>
       </main>
-      {showSettings && <div className="modal-backdrop">
+      {showSettings && <div className="modal-backdrop modal-backdrop--settings">
         <section
           className="modal-card settings-dialog"
           role="dialog"
           aria-modal="true"
           aria-labelledby="settings-title"
           onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.preventDefault()
+              event.stopPropagation()
+              closeSettings()
+              return
+            }
             if (event.key !== 'Tab') return
             const focusable = [...event.currentTarget.querySelectorAll<HTMLElement>(
               'button:not(:disabled), select:not(:disabled), input:not(:disabled)',
@@ -1129,6 +1190,7 @@ function App() {
             <section><h3>Fonctions</h3><code>def calculer(x):</code><code>    return x * 2</code><span>print() affiche; return renvoie une valeur réutilisable.</span></section>
             <section><h3>Erreurs fréquentes</h3><span>Vérifie les minuscules, les parenthèses, les guillemets, les deux-points et l’indentation.</span></section>
           </div>
+          <button className="review-button" onClick={openVariableLab}>Essayer le Laboratoire de PIX · variables</button>
         </section>
       </div>}
       {showCourse && <CourseModal
@@ -1147,14 +1209,25 @@ function App() {
         onMarkViewed={markCourseViewed}
         onMarkUnderstood={markCourseUnderstood}
         onToggleReview={toggleCourseReview}
+        onOpenLab={openVariableLab}
       />}
       {showReviewDashboard && <ReviewDashboard
         topics={reviewTopics}
         onClose={closeReviewDashboard}
         onOpenCourse={openCourseSheet}
+        onOpenLab={openVariableLab}
         onPractice={practiceReview}
         onDefer={deferReview}
         onMastered={markReviewMastered}
+      />}
+      {showVariableLab && <VariableLab
+        progress={progress.labProgress}
+        onProgressChange={(labProgress) => persist({ ...progressRef.current, labProgress })}
+        onClose={closeVariableLab}
+        onContinue={continueFromLab}
+        onOpenCourse={openLabCourse}
+        onOpenSettings={openLabSettings}
+        settingsOpen={showSettings}
       />}
       {showAssessmentSetup && <div className="modal-backdrop">
         <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="assessment-title">

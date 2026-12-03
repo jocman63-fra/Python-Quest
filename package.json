@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:lab": "vitest run src/lab src/qa/LabSolutionsPage.test.tsx src/engine/pythonLab.test.ts",
     "test:content": "vitest run src/content/content.test.ts",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test tests/e2e/accessibility.spec.ts",

@@ -36,6 +36,28 @@ test('the first PIX lesson is unfinished, offers useful feedback, and can be com
   await expect(page.locator('.xp-chip')).toContainText('25 XP')
 })
 
+test('does not report a progress import as successful when storage fails', async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalSetItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'python-quest-progress-v1' && sessionStorage.getItem('fail-progress-save') === 'true') {
+        throw new DOMException('Storage quota exceeded', 'QuotaExceededError')
+      }
+      originalSetItem.call(this, key, value)
+    }
+  })
+  await page.goto('/')
+  await page.evaluate(() => sessionStorage.setItem('fail-progress-save', 'true'))
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'progress.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ version: 7, xp: 42, completed: [] })),
+  })
+
+  await expect(page.getByText(/Progression conservée uniquement jusqu’à la fermeture/)).toBeVisible()
+  await expect(page.getByText('Progression importée.')).toHaveCount(0)
+})
+
 test('every world is reachable once its prerequisite activities are complete', async ({ page }) => {
   const completed = [...worlds, ...mathWorlds].flatMap((world) => world.activities.map((activity) => getActivityKey(world.id, activity.id)))
   await page.addInitScript(({ key, value }) => {
@@ -331,6 +353,7 @@ test('a learner can mark a review topic understood without deleting attempt hist
 })
 
 test('the development-only Activity Inspector verifies the real starter and reference solution', async ({ page }) => {
+  test.skip(process.env.PLAYWRIGHT_PRODUCTION === 'true', 'The Activity Inspector is intentionally excluded from production.')
   await page.goto('/?qa=1')
   await expect(page.getByRole('dialog', { name: 'Activity Inspector' })).toBeVisible()
   await page.getByRole('button', { name: 'Tester starter et solution' }).click()

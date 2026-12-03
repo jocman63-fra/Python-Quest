@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { worlds } from './content/worlds'
 import { mathWorlds } from './content/mathWorlds'
+import { createVariableLabProgress } from './lab/labModel'
 import { emptyLearningRecord, recordActivityOutcome, shouldCountActiveTime, classifyError, bossSupport } from './learning'
 import type { Progress } from './progress'
 
 const initial: Progress = {
-  version: 6,
+  version: 7,
   xp: 0,
   completed: [],
   drafts: {},
@@ -15,6 +16,7 @@ const initial: Progress = {
   courseDrafts: {},
   reviewSkills: [],
   deferredCourseReviews: {},
+  labProgress: createVariableLabProgress(),
   preferences: {
     readingFont: 'standard',
     textSize: 'normal',

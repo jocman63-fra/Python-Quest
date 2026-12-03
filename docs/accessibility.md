@@ -13,7 +13,7 @@ The locally saved settings offer:
 - Display density: Standard or Confort.
 - Presets: Par défaut, Confort de lecture, and Personnalisé.
 
-The comfort preset is optional and available to every learner. Settings affect presentation only; they are not used in XP, attempts, mastery, recommendations, difficulty, or quiz scoring. Version 4 saves migrate to version 5 while preserving learning history, course progress, completions, and drafts.
+The comfort preset is optional and available to every learner. Settings affect presentation only; they are not used in XP, attempts, mastery, recommendations, difficulty, or quiz scoring. Version 6 saves migrate to version 7 while preserving learning history, course progress, completions, and drafts.
 
 Reading fonts are local system stacks; no web font or CDN is requested. Luciole is not bundled because no local font asset or verified distribution license is present in the project. Python editors, course examples, and terminals keep an explicit monospace stack and are excluded from reading font/paragraph spacing changes. Code remains selectable and editable; terminal output can scroll when needed.
 

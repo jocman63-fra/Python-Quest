@@ -8,3 +8,14 @@ export interface RunResult {
   message?: string
   failureType?: 'code' | 'timeout' | 'engine'
 }
+
+export interface LabPythonResult {
+  state: 'success' | 'python-error' | 'timeout' | 'engine-error'
+  output: string
+  error?: string
+  variable: {
+    exists: boolean
+    type: string | null
+    repr: string | null
+  }
+}

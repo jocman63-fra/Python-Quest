@@ -2,6 +2,7 @@ import { mathWorlds } from './content/mathWorlds'
 import { courseForSkill, courseSheetForId, courseSheetForLegacyId, type CourseSheet } from './content/courses'
 import { worlds } from './content/worlds'
 import type { ActivityLearningRecord, Progress } from './progress'
+import { VARIABLE_LAB_ID, isVariableLabConsolidationDue } from './lab/labModel'
 
 export interface ReviewTopic {
   id: string
@@ -15,6 +16,8 @@ export interface ReviewTopic {
   manual: boolean
   adaptive: boolean
   due: boolean
+  labReview?: boolean
+  labRecommended?: boolean
 }
 
 const errorGuidance: Record<string, string> = {
@@ -33,11 +36,20 @@ export function collectReviewTopics(progress: Progress, now = Date.now()): Revie
   const latestBySkill = new Map<string, number>()
   const recordsBySkill = new Map<string, ActivityLearningRecord[]>()
   const worldsById = new Map([...worlds, ...mathWorlds].map((world) => [world.id, world.title]))
+  let variableConfusion = false
 
-  for (const record of Object.values(progress.learning)) {
+  for (const [key, record] of Object.entries(progress.learning)) {
     const records = recordsBySkill.get(record.skill) ?? []
     records.push(record)
     recordsBySkill.set(record.skill, records)
+    if (
+      record.skill === 'python-foundations'
+      && (
+        (record.errors['undefined-name'] ?? 0) > 0
+        || (/:(pix-status|pix-battery|pix-label|pix-console)$/.test(key)
+          && Object.values(record.errors).some((count) => count > 0))
+      )
+    ) variableConfusion = true
     if (record.lastAttemptAt !== undefined) {
       latestBySkill.set(record.skill, Math.max(latestBySkill.get(record.skill) ?? 0, record.lastAttemptAt))
     }
@@ -58,6 +70,10 @@ export function collectReviewTopics(progress: Progress, now = Date.now()): Revie
       manual: false,
       adaptive: false,
       due: false,
+      labRecommended: sheet.id === 'sheet-pix-create-variable' || sheet.id === 'sheet-pix-assignment',
+    }
+    if (sheet.id === 'sheet-pix-create-variable' || sheet.id === 'sheet-pix-assignment') {
+      topic.labRecommended = true
     }
     if (kind === 'manual') {
       topic.manual = true
@@ -121,6 +137,31 @@ export function collectReviewTopics(progress: Progress, now = Date.now()): Revie
         : 'PIX a programmé un nouvel exercice pour revoir cette notion.',
       due,
     )
+  }
+
+  if (variableConfusion) {
+    const foundations = courseForSkill('python-foundations')
+    if (foundations) {
+      const topic = topics.get(foundations.id)
+      if (topic) topic.labRecommended = true
+    }
+  }
+
+  if (isVariableLabConsolidationDue(progress.labProgress, now)) {
+    topics.set(VARIABLE_LAB_ID, {
+      id: VARIABLE_LAB_ID,
+      worldId: 'pix-awakening',
+      worldTitle: 'Parcours PIX · variables',
+      title: 'Consolider les variables et l’affectation',
+      skill: 'python-foundations',
+      status: 'À revoir',
+      reasons: ['Ton défi du Laboratoire de PIX est prêt depuis 24 heures.'],
+      manual: false,
+      adaptive: true,
+      due: true,
+      labReview: true,
+      labRecommended: true,
+    })
   }
 
   return [...topics.values()].sort((left, right) => {

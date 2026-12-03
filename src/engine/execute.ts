@@ -1,6 +1,13 @@
 import type { PyodideAPI } from 'pyodide'
 import type { CodeValidationSpec } from '../content/worlds'
-import type { RunResult } from './types'
+import type { LabPythonResult, RunResult } from './types'
+
+const pythonKeywords = new Set([
+  'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class',
+  'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global',
+  'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return',
+  'try', 'while', 'with', 'yield',
+])
 
 export async function executePythonActivity(
   pyodide: PyodideAPI,
@@ -63,6 +70,74 @@ export async function executePythonActivity(
   }
 }
 
+export async function executePythonLab(
+  pyodide: PyodideAPI,
+  code: string,
+  inspectVariable: string,
+): Promise<LabPythonResult> {
+  const missingVariable: LabPythonResult['variable'] = { exists: false, type: null, repr: null }
+  if (!isSimplePythonIdentifier(inspectVariable)) {
+    return {
+      state: 'engine-error',
+      output: '',
+      error: 'Invalid Python variable name.',
+      variable: missingVariable,
+    }
+  }
+
+  const namespace = pyodide.runPython('dict()')
+  let stdout = ''
+  let stderr = ''
+  let state: LabPythonResult['state'] = 'success'
+  let error: string | undefined
+  let variable: LabPythonResult['variable'] = missingVariable
+  pyodide.setStdout({ batched: (text) => { stdout += `${text}\n` } })
+  pyodide.setStderr({ batched: (text) => { stderr += `${text}\n` } })
+
+  try {
+    try {
+      await pyodide.runPythonAsync(code, { globals: namespace, filename: 'lab.py' })
+    } catch (executionError) {
+      state = 'python-error'
+      error = formatPythonError(executionError)
+    }
+
+    pyodide.setStdout({ batched: () => undefined })
+    pyodide.setStderr({ batched: () => undefined })
+
+    try {
+      if (namespace.has(inspectVariable)) {
+        variable = { exists: true, type: null, repr: null }
+        const inspectionNamespace = pyodide.runPython('dict()')
+        try {
+          inspectionNamespace.set('learner_namespace', namespace)
+          inspectionNamespace.set('inspect_name', inspectVariable)
+          pyodide.runPython(
+            'inspected_value = learner_namespace[inspect_name]\ninspected_type = type(inspected_value).__name__\ninspected_repr = repr(inspected_value)',
+            { globals: inspectionNamespace },
+          )
+          variable = {
+            exists: true,
+            type: inspectionNamespace.get('inspected_type') as string,
+            repr: inspectionNamespace.get('inspected_repr') as string,
+          }
+        } finally {
+          inspectionNamespace.destroy()
+        }
+      }
+    } catch (inspectionError) {
+      state = 'python-error'
+      error ??= formatPythonError(inspectionError)
+    }
+
+    return { state, output: combineOutput(stdout, stderr), error, variable }
+  } finally {
+    pyodide.setStdout({ batched: () => undefined })
+    pyodide.setStderr({ batched: () => undefined })
+    namespace.destroy()
+  }
+}
+
 export function normalizeOutput(value: string): string {
   return value.replace(/\r\n/g, '\n').replace(/\n$/, '')
 }
@@ -79,4 +154,8 @@ function formatPythonError(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error)
   const exception = text.match(/(?:^|\n)([A-Za-z_][A-Za-z_0-9]*(?:Error|Exception))(?::[ \t]*([^\r\n]*))?/)
   return exception ? `${exception[1]}${exception[2] ? `: ${exception[2]}` : ''}` : text.split(/\r?\n/).at(-1) ?? text
+}
+
+function isSimplePythonIdentifier(value: string): boolean {
+  return /^[A-Za-z_][A-Za-z0-9_]*$/.test(value) && !pythonKeywords.has(value)
 }
